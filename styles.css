@@ -1419,9 +1419,9 @@ footer {
 .post3d-surface {
   position: relative;
   z-index: 6;
-  background: #06070a;
+  background: rgba(6, 7, 10, 0.32);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -48px 120px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 -48px 120px rgba(0, 0, 0, 0.55);
 }
 
 .pd-container {
@@ -1438,8 +1438,8 @@ footer {
 
 .pd-section--surface {
   background:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(103, 232, 249, 0.045), transparent 70%),
-    #090b10;
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(103, 232, 249, 0.06), transparent 70%),
+    rgba(9, 11, 16, 0.34);
 }
 
 /* Section Headers */
@@ -2009,8 +2009,10 @@ footer {
   text-align: left;
   padding: 18px 20px;
   border-radius: 16px;
-  background: #0d1017;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(13, 16, 23, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
@@ -2062,8 +2064,10 @@ footer {
 .pd-timeline-detail {
   padding: 34px;
   border-radius: 20px;
-  background: #0c0e14;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 14, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
   gap: 36px;
@@ -2132,8 +2136,10 @@ footer {
 .pd-skill-card {
   padding: 24px;
   border-radius: 16px;
-  background: #0c0e14;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 14, 20, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
@@ -2225,8 +2231,10 @@ footer {
 .pd-profile-panel {
   padding: 32px;
   border-radius: 20px;
-  background: #0c0e14;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 14, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -2322,8 +2330,8 @@ footer {
 .pd-connect {
   padding: 128px 0 116px;
   background:
-    radial-gradient(circle at 50% 30%, rgba(103, 232, 249, 0.08), transparent 58%),
-    #06070a;
+    radial-gradient(circle at 50% 30%, rgba(103, 232, 249, 0.1), transparent 58%),
+    rgba(6, 7, 10, 0.38);
   text-align: center;
 }
 
@@ -2355,7 +2363,9 @@ footer {
 }
 
 .pd-footer {
-  background: #050608;
+  background: rgba(5, 6, 8, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   padding: 26px 0 34px;
 }
@@ -2979,11 +2989,13 @@ footer {
   border-radius: 22px;
   padding: 32px;
   background:
-    radial-gradient(circle at 18% 22%, rgba(34, 211, 238, 0.14), transparent 52%),
-    radial-gradient(circle at 82% 72%, rgba(168, 85, 247, 0.14), transparent 56%),
-    #06080f;
+    radial-gradient(circle at 18% 22%, rgba(34, 211, 238, 0.16), transparent 52%),
+    radial-gradient(circle at 82% 72%, rgba(168, 85, 247, 0.16), transparent 56%),
+    rgba(6, 8, 15, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(34, 211, 238, 0.36);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   overflow: hidden;
   margin-bottom: 34px;
 }

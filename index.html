@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pradeep Dasari — 3D Interactive Portfolio</title>
+  <meta
+    name="description"
+    content="Pradeep Dasari — Aspiring Software Engineer. Scroll-driven 3D glass panel portfolio built with Three.js and GSAP ScrollTrigger."
+  />
+  <meta name="theme-color" content="#030305" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-intro">
+  <!-- Full-Viewport Three.js WebGL Particle Column & Orbital Scene -->
+  <canvas id="webgl-canvas" class="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Intro Overlay (Stages 1–5: Darkness -> Central Object -> Orbital Ring -> PRADEEP -> PORTFOLIO) -->
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+    <div class="intro-content">
+      <div class="intro-orb-wrap" id="intro-orb-wrap">
+        <div class="intro-ring intro-ring--outer"></div>
+        <div class="intro-ring intro-ring--inner"></div>
+        <div class="intro-core-dot" id="intro-core-dot"></div>
+        <div class="intro-bar" id="intro-bar"></div>
+      </div>
+      <div class="intro-morph" id="intro-morph"></div>
+      <p class="intro-caption" id="intro-caption">PRADEEP DASARI · FOUR-YEAR DEVELOPER JOURNEY</p>
+    </div>
+    <button type="button" class="intro-skip" id="intro-skip">SKIP INTRO</button>
+  </div>
+
+  <!-- Minimal Fixed Top Navigation -->
+  <header class="top-hud" id="top">
+    <a href="#hero" class="hud-brand" aria-label="Pradeep Dasari home">
+      <span class="hud-ring" aria-hidden="true">P</span>
+      <span class="hud-brand-name">PRADEEP DASARI</span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Primary navigation">
+      <a href="#hero" class="is-active">INTRO</a>
+      <a href="#experience">3D JOURNEY</a>
+      <a href="#details">ARCHIVE</a>
+      <a href="#profiles">CONNECT</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#hero">INTRO</a>
+      <a href="#experience">3D JOURNEY</a>
+      <a href="#details">ARCHIVE</a>
+      <a href="#profiles">CONNECT</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         STAGE 1: HERO — Person-Only Dotted Portrait + Chrome PORTFOLIO
+         ================================================================ -->
+    <section class="hero-stage" id="hero">
+      <canvas id="person-canvas" class="person-canvas" aria-hidden="true"></canvas>
+      <img
+        src="assets/pradeep-cutout.jpg"
+        alt=""
+        class="person-fallback"
+        id="person-fallback"
+        aria-hidden="true"
+      />
+
+      <div class="hero-foreground">
+        <div class="hero-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>YEAR 01 · SCALER SCHOOL OF TECHNOLOGY × IIT MADRAS BS</span>
+        </div>
+
+        <h1 class="hero-title">PORTFOLIO</h1>
+
+        <div class="hero-bottom-row">
+          <p class="hero-role">
+            <strong>Pradeep Dasari</strong> · Aspiring Software Engineer ·
+            <em>Building. Learning. Evolving.</em>
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="pill-btn" id="replay-intro">↻ Replay Intro</button>
+            <a href="#experience" class="pill-btn pill-btn--white">
+              <span>Scroll 3D Journey</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 2: PINNED SCROLL-DRIVEN 3D ROTATING GLASS PANELS (#experience)
+         GSAP ScrollTrigger scrubs panels in real 3D Z-space forward & reverse!
+         ================================================================ -->
+    <section class="experience-pin" id="experience" aria-label="Scroll-driven 3D portfolio showcase">
+      <!-- Fixed visual stage inside pinned section -->
+      <div class="stage-3d" id="stage-3d">
+        <!-- Populated dynamically with true 3D glass panels (About, Education, Roadmap, Skills, Projects, Contact) -->
+        <div class="panels-world" id="panels-world"></div>
+      </div>
+
+      <!-- Subtle left-side chapter indicator + clickable rail -->
+      <aside class="stage-hud-left" aria-label="3D panel chapters">
+        <p class="stage-kicker">3D GLASS SEQUENCE</p>
+        <div class="stage-rail" id="stage-rail"></div>
+        <a href="#details" class="skip-pill">SKIP TO FULL DETAILS ↓</a>
+      </aside>
+
+      <!-- Subtle right-side scroll progress telemetry -->
+      <div class="stage-hud-right">
+        <span class="stage-hint">SCROLL TO ROTATE PANELS</span>
+        <div class="stage-progress-box">
+          <span id="stage-counter">01 / 08</span>
+          <div class="stage-bar"><div class="stage-bar-fill" id="stage-bar-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 3: BROWSABLE COMPLETE DETAILS (Full interactive reference below 3D tunnel)
+         ================================================================ -->
+    <section class="details-band" id="details">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <p class="mono-kicker">COMPLETE REFERENCE ARCHIVE</p>
+            <h2 class="band-title">Four-year <span class="serif-em">overview.</span></h2>
+            <p class="band-sub">
+              Every milestone, target skill, and proposed project in one browsable view — driven by <code>data.js</code> so you can update your progress across all four years.
+            </p>
+          </div>
+          <div class="pill-strip" id="detail-tabs" role="tablist">
+            <button type="button" class="d-tab is-active" data-tab="roadmap">ROADMAP</button>
+            <button type="button" class="d-tab" data-tab="skills">SKILLS</button>
+            <button type="button" class="d-tab" data-tab="projects">PROJECTS</button>
+          </div>
+        </div>
+
+        <div id="detail-panel-roadmap" class="detail-pane"></div>
+        <div id="detail-panel-skills" class="detail-pane" hidden></div>
+        <div id="detail-panel-projects" class="detail-pane" hidden></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 4: LIVE CODING PROFILES & CONTACT
+         ================================================================ -->
+    <section class="details-band profiles-band" id="profiles">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <p class="mono-kicker">LIVE CODING PROFILES</p>
+            <h2 class="band-title">Follow the <span class="serif-em">signal.</span></h2>
+            <p class="band-sub">
+              Real GitHub repositories and LeetCode problem-solving logs evolving alongside my degree.
+            </p>
+          </div>
+        </div>
+
+        <div class="profiles-grid" id="profiles-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="band-inner footer-row">
+      <span class="hud-brand-name">PRADEEP DASARI</span>
+      <span class="mono-kicker">SCALER SCHOOL OF TECHNOLOGY · IIT MADRAS BS · <span id="footer-year">2026</span></span>
+      <a href="#hero" class="footer-top">TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Brief Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Three.js (r128) + GSAP (3.12.5) + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

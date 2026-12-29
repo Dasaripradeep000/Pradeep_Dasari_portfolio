@@ -3,24 +3,24 @@
   if (!data) return;
 
   /* ========================================================================
-     0. BUILD 6 TECHNICAL 3D GLASS PANELS (Focused on skills, learning & craft)
+     0. BUILD 8 TRUE 3D GLASS PANELS (Exact 8 Technical Themes)
      ======================================================================== */
   const PANEL_DEFS = [
     {
       id: "programming",
       code: "01",
-      label: "FOUNDATIONS",
+      label: "PROGRAMMING",
       badge: "ACTIVE LEARNING",
-      title: "Programming Foundations",
+      title: "I turn logic into code.",
       edge: "#67e8f9",
       tint: "rgba(10, 22, 36, 0.4)",
       glow: "rgba(103, 232, 249, 0.26)",
       colorA: 0x67e8f9,
       colorB: 0x38bdf8,
-      body: "Turning logical thinking into structured, efficient Java code.",
+      body: "Understanding core programming concepts, writing Java solutions and developing structured problem-solving habits.",
       html: `
         <div class="gp-visual gp-code" aria-hidden="true">
-          <span class="c-muted">// Logic &amp; iteration</span>
+          <span class="c-muted">// Structured Java logic</span>
           <span><b class="c-accent">while</b> (left &lt; right) {</span>
           <span>&nbsp;&nbsp;<b class="c-accent">int</b> mid = left + (right - left) / 2;</span>
           <span>&nbsp;&nbsp;solve(mid);</span>
@@ -28,26 +28,53 @@
         </div>
         <div class="gp-chips">
           <span class="gp-chip is-live">Java</span>
-          <span class="gp-chip is-live">Logic Building</span>
-          <span class="gp-chip is-live">Problem Solving</span>
+          <span class="gp-chip is-live">Programming Fundamentals</span>
         </div>`,
-      meta: "CORE PROGRAMMING · YEAR 01"
+      meta: "SLIDE 01 · PROGRAMMING"
     },
     {
-      id: "web-dev",
+      id: "dsa",
       code: "02",
-      label: "WEB DEV",
+      label: "DSA",
+      badge: "ACTIVE PRACTICE",
+      title: "Think beyond brute force.",
+      edge: "#f472b6",
+      tint: "rgba(34, 14, 34, 0.42)",
+      glow: "rgba(244, 114, 182, 0.26)",
+      colorA: 0xf472b6,
+      colorB: 0xa78bfa,
+      body: "Learning to recognize algorithmic patterns, optimize solutions and understand time and space complexity.",
+      html: `
+        <div class="gp-visual gp-array" aria-hidden="true">
+          <div class="gp-array-label">SLIDING WINDOW [ l .. r ]</div>
+          <div class="gp-array-cells">
+            <span>2</span><span class="is-win">4</span><span class="is-win">1</span><span class="is-win">7</span><span>3</span><span>5</span>
+          </div>
+        </div>
+        <div class="gp-chips">
+          <span class="gp-chip is-live">Arrays</span>
+          <span class="gp-chip is-live">Strings</span>
+          <span class="gp-chip is-live">Prefix Sum</span>
+          <span class="gp-chip is-live">Sliding Window</span>
+          <span class="gp-chip is-live">Modular Arithmetic</span>
+        </div>`,
+      meta: "SLIDE 02 · DATA STRUCTURES & ALGORITHMS"
+    },
+    {
+      id: "frontend",
+      code: "03",
+      label: "FRONTEND",
       badge: "ACTIVE LEARNING",
-      title: "Web Development",
+      title: "From markup to experience.",
       edge: "#a78bfa",
       tint: "rgba(22, 16, 42, 0.4)",
       glow: "rgba(167, 139, 250, 0.26)",
       colorA: 0xa78bfa,
       colorB: 0x67e8f9,
-      body: "Building interactive interfaces through HTML, CSS, JavaScript, and DOM events.",
+      body: "Creating structured web pages and turning designs into responsive, functional interfaces.",
       html: `
         <div class="gp-visual gp-browser" aria-hidden="true">
-          <div class="gp-browser-bar"><i></i><i></i><i></i><span>DOM · Events · UI</span></div>
+          <div class="gp-browser-bar"><i></i><i></i><i></i><span>Semantic Layout · Responsive UI</span></div>
           <div class="gp-browser-grid">
             <span class="b-box is-hi">HTML</span>
             <span class="b-box">CSS</span>
@@ -58,49 +85,45 @@
           <span class="gp-chip is-live">HTML</span>
           <span class="gp-chip is-live">CSS</span>
           <span class="gp-chip is-live">JavaScript</span>
-          <span class="gp-chip is-live">DOM &amp; Events</span>
         </div>`,
-      meta: "INTERACTIVE INTERFACES · YEAR 01"
+      meta: "SLIDE 03 · FRONTEND DEVELOPMENT"
     },
     {
-      id: "dsa",
-      code: "03",
-      label: "DSA",
-      badge: "ACTIVE PRACTICE",
-      title: "Data Structures & Algorithms",
-      edge: "#f472b6",
-      tint: "rgba(34, 14, 34, 0.42)",
-      glow: "rgba(244, 114, 182, 0.26)",
-      colorA: 0xf472b6,
-      colorB: 0xa78bfa,
-      body: "Sharpening algorithmic thinking through patterns, complexity, and daily practice.",
+      id: "interactive-web",
+      code: "04",
+      label: "DOM & EVENTS",
+      badge: "ACTIVE LEARNING",
+      title: "Make every interaction count.",
+      edge: "#818cf8",
+      tint: "rgba(16, 18, 44, 0.42)",
+      glow: "rgba(129, 140, 248, 0.26)",
+      colorA: 0x818cf8,
+      colorB: 0xf472b6,
+      body: "Working with browser elements, handling user interactions and building dynamic web experiences.",
       html: `
-        <div class="gp-visual gp-array" aria-hidden="true">
-          <div class="gp-array-label">SLIDING WINDOW [ l .. r ]</div>
-          <div class="gp-array-cells">
-            <span>2</span><span class="is-win">4</span><span class="is-win">1</span><span class="is-win">7</span><span>3</span><span>5</span>
-          </div>
+        <div class="gp-visual gp-flow" aria-hidden="true">
+          <span>EVENT</span><i>→</i><span class="is-hi">HANDLER</span><i>→</i><span>DOM</span>
         </div>
         <div class="gp-chips">
-          <span class="gp-chip is-live">Arrays &amp; Strings</span>
-          <span class="gp-chip is-live">Sliding Window</span>
-          <span class="gp-chip is-live">Prefix Sums</span>
-          <span class="gp-chip is-live">Modular Arithmetic</span>
+          <span class="gp-chip is-live">DOM</span>
+          <span class="gp-chip is-live">Events</span>
+          <span class="gp-chip is-live">Event Handling</span>
+          <span class="gp-chip is-live">JavaScript</span>
         </div>`,
-      meta: "ALGORITHMIC THINKING · LEETCODE"
+      meta: "SLIDE 04 · INTERACTIVE WEB DEVELOPMENT"
     },
     {
       id: "math",
-      code: "04",
+      code: "05",
       label: "MATH",
-      badge: "IIT MADRAS & B.TECH",
-      title: "Mathematical Foundations",
+      badge: "FOUNDATIONS",
+      title: "Understand the mathematics behind computing.",
       edge: "#38bdf8",
       tint: "rgba(10, 22, 42, 0.4)",
       glow: "rgba(56, 189, 248, 0.24)",
       colorA: 0x38bdf8,
       colorB: 0x67e8f9,
-      body: "Strengthening analytical reasoning beneath code, data, and computation.",
+      body: "Exploring vectors, matrices, functions, counting and statistical reasoning to strengthen computational thinking.",
       html: `
         <div class="gp-visual gp-math" aria-hidden="true">
           <span class="m-sym">Ax = b</span>
@@ -110,64 +133,85 @@
         </div>
         <div class="gp-chips">
           <span class="gp-chip is-live">Linear Algebra</span>
-          <span class="gp-chip is-live">Discrete Math</span>
+          <span class="gp-chip is-live">Discrete Mathematics</span>
           <span class="gp-chip is-live">Statistics</span>
-          <span class="gp-chip is-live">Computational Thinking</span>
         </div>`,
-      meta: "ANALYTICAL DEPTH · YEAR 01"
+      meta: "SLIDE 05 · MATHEMATICAL FOUNDATIONS"
     },
     {
-      id: "building",
-      code: "05",
-      label: "BUILDING",
+      id: "problem-solving",
+      code: "06",
+      label: "DEBUGGING",
+      badge: "DAILY PRACTICE",
+      title: "Debug. Trace. Improve.",
+      edge: "#fb923c",
+      tint: "rgba(38, 20, 12, 0.4)",
+      glow: "rgba(251, 146, 60, 0.24)",
+      colorA: 0xfb923c,
+      colorB: 0xf472b6,
+      body: "Breaking complex problems into smaller steps, understanding failed approaches and improving solutions through practice.",
+      html: `
+        <div class="gp-visual gp-flow" aria-hidden="true">
+          <span>TRACE</span><i>→</i><span class="is-hi">DEBUG</span><i>→</i><span>OPTIMIZE</span>
+        </div>
+        <div class="gp-chips">
+          <span class="gp-chip is-live">Dry Runs</span>
+          <span class="gp-chip is-live">Edge Cases</span>
+          <span class="gp-chip is-live">Complexity Analysis</span>
+          <span class="gp-chip is-live">Logical Thinking</span>
+        </div>`,
+      meta: "SLIDE 06 · PROBLEM SOLVING"
+    },
+    {
+      id: "project-dev",
+      code: "07",
+      label: "PROJECTS",
       badge: "SHIPPED & ACTIVE",
-      title: "Building & Implementation",
+      title: "Knowledge means nothing without implementation.",
       edge: "#34d399",
       tint: "rgba(10, 32, 26, 0.42)",
       glow: "rgba(52, 211, 153, 0.28)",
       colorA: 0x34d399,
       colorB: 0x67e8f9,
-      body: "Applying fundamentals to real frontend builds versioned with Git & GitHub.",
+      body: "Applying concepts through practical development, building interactive experiences and documenting my work.",
       html: `
         <div class="gp-visual gp-flow" aria-hidden="true">
           <span>CODE</span><i>→</i><span>GIT</span><i>→</i><span class="is-hi">DEPLOY</span>
         </div>
         <div class="gp-chips">
-          <span class="gp-chip is-live">Typing Speed App</span>
-          <span class="gp-chip is-live">Portfolio</span>
-          <span class="gp-chip is-live">Git &amp; GitHub</span>
+          <span class="gp-chip is-live">HTML</span>
+          <span class="gp-chip is-live">CSS</span>
+          <span class="gp-chip is-live">JavaScript</span>
+          <span class="gp-chip is-live">Git</span>
+          <span class="gp-chip is-live">GitHub</span>
         </div>`,
       projectId: "typing-speed-app",
       liveUrl: "projects/typing-app/",
-      meta: "PRACTICAL IMPLEMENTATION"
+      meta: "SLIDE 07 · PROJECT DEVELOPMENT"
     },
     {
-      id: "next",
-      code: "06",
-      label: "NEXT",
-      badge: "FUTURE LEARNING GOALS",
-      title: "Engineering Next",
+      id: "future-direction",
+      code: "08",
+      label: "FUTURE",
+      badge: "PLANNED LEARNING",
+      title: "Building towards full-stack engineering.",
       edge: "#facc15",
       tint: "rgba(32, 26, 12, 0.42)",
       glow: "rgba(250, 204, 21, 0.24)",
       colorA: 0xfacc15,
       colorB: 0x67e8f9,
-      body: "Planned progression into backend systems, databases, and full-stack architecture.",
+      body: "Expanding my current foundations into larger applications, deeper engineering concepts and real-world software projects.",
       html: `
         <div class="gp-visual gp-flow" aria-hidden="true">
           <span>CLIENT</span><i>→</i><span class="is-hi">API</span><i>→</i><span>DB</span>
         </div>
-        <div class="gp-grid" style="margin-top:8px">
-          <a class="gp-mini-card" href="${data.profile.profiles.github.url}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)">
-            <strong>GitHub ↗</strong>
-            <span>${data.profile.profiles.github.handle}</span>
-          </a>
-          <a class="gp-mini-card" href="${data.profile.profiles.linkedin.url}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)">
-            <strong>LinkedIn ↗</strong>
-            <span>Connect on LinkedIn</span>
-          </a>
+        <div class="gp-chips">
+          <span class="gp-chip">Backend Development</span>
+          <span class="gp-chip">Databases</span>
+          <span class="gp-chip">Software Engineering</span>
+          <span class="gp-chip">Advanced Projects</span>
         </div>`,
-      meta: "BACKEND · DATABASES · FULL-STACK (PLANNED)"
+      meta: "SLIDE 08 · PLANNED LEARNING DIRECTION"
     }
   ];
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/sitemap.xml

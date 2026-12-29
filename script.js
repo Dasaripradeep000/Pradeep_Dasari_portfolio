@@ -887,10 +887,60 @@
     }
   }
 
-  /* ---- 5A. Projects & Milestones Gallery ---- */
+  /* ---- 5A. Editorial Project Showcase (No Generic Card Grid!) ---- */
   const roadmapPane = document.getElementById("detail-panel-roadmap");
   const skillsPane = document.getElementById("detail-panel-skills");
   const projectsPane = document.getElementById("detail-panel-projects");
+
+  function buildEditorialVisual(p) {
+    switch (p.mockup) {
+      case "portfolio":
+        return `
+          <div class="ed-stage ed-stage--portfolio" aria-hidden="true">
+            <span class="ed-stage-eyebrow">LIVE DEPLOYMENT · GITHUB PAGES</span>
+            <strong>PORTFOLIO</strong>
+            <span class="ed-stage-sub">Three.js · GSAP ScrollTrigger · Year 01</span>
+          </div>`;
+      case "typing":
+        return `
+          <div class="ed-stage ed-stage--typing" aria-hidden="true">
+            <div class="ed-typing-stats"><span>WPM <b>—</b></span><span>ACC <b>—</b></span><span>TIMER <b>60s</b></span></div>
+            <p class="ed-typing-line"><span>turn logical thinking</span><i></i> into fast, accurate keystrokes.</p>
+          </div>`;
+      case "dashboard":
+        return `
+          <div class="ed-stage ed-stage--wide" aria-hidden="true">
+            <div class="ed-wide-cols">
+              <div><span>PROFILES</span><strong>Students</strong></div>
+              <div><span>TRACKING</span><strong>Attendance</strong></div>
+              <div><span>RECORDS</span><strong>Courses</strong></div>
+              <div><span>RESULTS</span><strong>Analytics</strong></div>
+            </div>
+          </div>`;
+      case "ecommerce":
+        return `
+          <div class="ed-stage ed-stage--ecom" aria-hidden="true">
+            <span class="ed-stage-eyebrow">FULL-STACK FLOW</span>
+            <div class="ed-flow-row"><span>Auth</span><i>→</i><span>Catalog</span><i>→</i><span>Cart</span><i>→</i><span>Orders</span></div>
+          </div>`;
+      case "ai":
+        return `
+          <div class="ed-stage ed-stage--ai" aria-hidden="true">
+            <div class="ed-prompt-line"><b>INPUT</b> Summarize core CS concepts for revision</div>
+            <div class="ed-prompt-line is-out"><b>AI</b> Generating structured breakdown &amp; practice prompts...</div>
+          </div>`;
+      default:
+        return `
+          <div class="ed-stage ed-stage--wide" aria-hidden="true">
+            <div class="ed-wide-cols">
+              <div><span>LAYER 01</span><strong>Frontend</strong></div>
+              <div><span>LAYER 02</span><strong>APIs</strong></div>
+              <div><span>LAYER 03</span><strong>Database</strong></div>
+              <div><span>LAYER 04</span><strong>Cloud</strong></div>
+            </div>
+          </div>`;
+    }
+  }
 
   let activeProjYear = "all";
   function renderProjectsGrid() {
@@ -900,70 +950,101 @@
         ? data.projects
         : data.projects.filter((p) => String(p.year) === activeProjYear);
 
-    const cards = list
+    const rows = list
       .map((p, idx) => {
-        const isFeatured = p.id === "personal-portfolio" && activeProjYear === "all";
+        const num = String(idx + 1).padStart(2, "0");
         const isPortfolio = p.id === "personal-portfolio";
         const statusLabel = p.status === "in-progress" ? "In Development" : p.statusLabel;
+        const badgeCls = pdBadgeClass(p.status);
+        const variant = idx % 3; // A = split, B = typography-led, C = wide panoramic
 
-        if (isFeatured) {
+        const actions = `
+          <div class="ed-actions">
+            ${
+              isPortfolio
+                ? `<a href="https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Live Site ↗</a>
+                   <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">GitHub ↗</a>`
+                : p.liveUrl
+                ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open Live App ↗</a>`
+                : ""
+            }
+            <button type="button" class="ed-case-link" data-detail-proj="${p.id}">
+              <span>View Case Study</span><span aria-hidden="true">→</span>
+            </button>
+          </div>`;
+
+        const techInline = p.targetStack
+          .map((s) => `<span>${s}</span>`)
+          .join(`<i aria-hidden="true">·</i>`);
+
+        if (variant === 0) {
+          // Composition A: Left editorial copy + Right large visual stage
           return `
-            <article class="pd-project-featured">
-              <div class="pd-featured-body">
-                <div>
-                  <div class="pd-featured-meta">
-                    <span class="pd-badge is-active">${statusLabel}</span>
-                    <span class="pd-year-tag">${p.yearLabel} · Featured Build</span>
-                  </div>
-                  <h3 class="pd-project-title" style="margin-top:16px">${p.title}</h3>
-                  <p class="pd-project-desc">${p.longDesc}</p>
+            <article class="ed-project ed-project--split">
+              <div class="ed-copy">
+                <div class="ed-meta">
+                  <span class="ed-num">${num}</span>
+                  <span class="pd-year-tag">${p.yearLabel}</span>
+                  <span class="pd-badge ${badgeCls}">${statusLabel}</span>
                 </div>
-                <div>
-                  <div class="pd-chips" style="margin-bottom:20px">
-                    ${p.targetStack.map((s) => `<span class="pd-chip is-active">${s}</span>`).join("")}
-                    <span class="pd-chip is-active">Three.js</span>
-                    <span class="pd-chip is-active">GSAP</span>
-                  </div>
-                  <div class="pd-project-actions">
-                    <a href="https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Live Site ↗</a>
-                    <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">GitHub Repo ↗</a>
-                    <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm" data-detail-proj="${p.id}">Case Study</button>
-                  </div>
-                </div>
+                <h3 class="ed-title">${p.title}</h3>
+                <p class="ed-desc">${p.longDesc}</p>
+                <div class="ed-tech">${techInline}</div>
+                ${actions}
               </div>
-              <div class="pd-featured-preview">${buildProjectPreview(p.mockup)}</div>
+              <div class="ed-media">${buildEditorialVisual(p)}</div>
             </article>`;
         }
 
+        if (variant === 1) {
+          // Composition B: Typography-led dominant title row
+          return `
+            <article class="ed-project ed-project--typo">
+              <div class="ed-typo-top">
+                <span class="ed-num">${num}</span>
+                <div class="ed-meta-right">
+                  <span class="pd-year-tag">${p.yearLabel}</span>
+                  <span class="pd-badge ${badgeCls}">${statusLabel}</span>
+                </div>
+              </div>
+              <h3 class="ed-title ed-title--xl">${p.title}</h3>
+              <div class="ed-typo-grid">
+                <div class="ed-typo-left">
+                  <p class="ed-desc">${p.shortDesc}</p>
+                  <div class="ed-tech">${techInline}</div>
+                  ${actions}
+                </div>
+                <div class="ed-media">${buildEditorialVisual(p)}</div>
+              </div>
+            </article>`;
+        }
+
+        // Composition C: Full-width panoramic visual above + split info underneath
         return `
-          <article class="pd-project-card">
-            <div class="pd-card-preview">${buildProjectPreview(p.mockup)}</div>
-            <div class="pd-card-body">
-              <div class="pd-featured-meta">
-                <span class="pd-badge ${pdBadgeClass(p.status)}">${statusLabel}</span>
-                <span class="pd-year-tag">${p.yearLabel}</span>
+          <article class="ed-project ed-project--panoramic">
+            <div class="ed-media ed-media--wide">${buildEditorialVisual(p)}</div>
+            <div class="ed-pano-bottom">
+              <div class="ed-pano-head">
+                <span class="ed-num">${num}</span>
+                <div>
+                  <div class="ed-meta" style="margin-bottom:8px">
+                    <span class="pd-year-tag">${p.yearLabel}</span>
+                    <span class="pd-badge ${badgeCls}">${statusLabel}</span>
+                  </div>
+                  <h3 class="ed-title">${p.title}</h3>
+                </div>
               </div>
-              <h3 class="pd-card-title">${p.title}</h3>
-              <p class="pd-card-desc">${p.shortDesc}</p>
-              <div class="pd-chips">
-                ${p.targetStack.map((s) => `<span class="pd-chip ${isPortfolio ? "is-active" : ""}">${s}</span>`).join("")}
-              </div>
-              <div class="pd-card-foot">
-                ${
-                  p.liveUrl
-                    ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open App ↗</a>`
-                    : isPortfolio
-                    ? `<a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">GitHub ↗</a>`
-                    : `<span class="pd-year-tag">Proposed Milestone</span>`
-                }
-                <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm" data-detail-proj="${p.id}">View Brief ↗</button>
+              <div class="ed-pano-info">
+                <p class="ed-desc">${p.shortDesc}</p>
+                <div class="ed-tech">${techInline}</div>
+                ${actions}
               </div>
             </div>
           </article>`;
       })
       .join("");
 
-    projectsPane.innerHTML = `<div class="pd-projects-grid">${cards}</div>`;
+    projectsPane.innerHTML = `<div class="ed-showcase">${rows}</div>`;
     projectsPane.querySelectorAll("[data-detail-proj]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const proj = data.projects.find((pr) => pr.id === btn.dataset.detailProj);

@@ -887,58 +887,34 @@
     }
   }
 
-  /* ---- 5A. Editorial Project Showcase (No Generic Card Grid!) ---- */
+  /* ---- 5A. Showcase.dev Inspired Project Stage (#projects ONLY) ---- */
   const roadmapPane = document.getElementById("detail-panel-roadmap");
   const skillsPane = document.getElementById("detail-panel-skills");
   const projectsPane = document.getElementById("detail-panel-projects");
 
-  function buildEditorialVisual(p) {
+  const SD_ACCENTS = [
+    { rim: "#22d3ee", glow: "rgba(34,211,238,0.28)" },
+    { rim: "#34d399", glow: "rgba(52,211,153,0.28)" },
+    { rim: "#a855f7", glow: "rgba(168,85,247,0.28)" },
+    { rim: "#60a5fa", glow: "rgba(96,165,250,0.26)" },
+    { rim: "#f472b6", glow: "rgba(244,114,182,0.26)" },
+    { rim: "#facc15", glow: "rgba(250,204,21,0.24)" }
+  ];
+
+  function buildShowcaseVisual(p) {
     switch (p.mockup) {
       case "portfolio":
-        return `
-          <div class="ed-stage ed-stage--portfolio" aria-hidden="true">
-            <span class="ed-stage-eyebrow">LIVE DEPLOYMENT · GITHUB PAGES</span>
-            <strong>PORTFOLIO</strong>
-            <span class="ed-stage-sub">Three.js · GSAP ScrollTrigger · Year 01</span>
-          </div>`;
+        return `<div class="sd-art sd-art--portfolio"><span>GITHUB PAGES · 3D</span><strong>PORTFOLIO</strong><small>Three.js · GSAP · HTML/CSS/JS</small></div>`;
       case "typing":
-        return `
-          <div class="ed-stage ed-stage--typing" aria-hidden="true">
-            <div class="ed-typing-stats"><span>WPM <b>—</b></span><span>ACC <b>—</b></span><span>TIMER <b>60s</b></span></div>
-            <p class="ed-typing-line"><span>turn logical thinking</span><i></i> into fast, accurate keystrokes.</p>
-          </div>`;
+        return `<div class="sd-art sd-art--typing"><div class="sd-t-stats"><span>WPM</span><span>ACC</span><span>TIMER</span></div><p><span>turn logic</span><i></i> into speed &amp; precision.</p></div>`;
       case "dashboard":
-        return `
-          <div class="ed-stage ed-stage--wide" aria-hidden="true">
-            <div class="ed-wide-cols">
-              <div><span>PROFILES</span><strong>Students</strong></div>
-              <div><span>TRACKING</span><strong>Attendance</strong></div>
-              <div><span>RECORDS</span><strong>Courses</strong></div>
-              <div><span>RESULTS</span><strong>Analytics</strong></div>
-            </div>
-          </div>`;
+        return `<div class="sd-art sd-art--bars"><span style="height:40%"></span><span style="height:74%"></span><span style="height:56%"></span><span style="height:90%"></span><span style="height:64%"></span></div>`;
       case "ecommerce":
-        return `
-          <div class="ed-stage ed-stage--ecom" aria-hidden="true">
-            <span class="ed-stage-eyebrow">FULL-STACK FLOW</span>
-            <div class="ed-flow-row"><span>Auth</span><i>→</i><span>Catalog</span><i>→</i><span>Cart</span><i>→</i><span>Orders</span></div>
-          </div>`;
+        return `<div class="sd-art sd-art--flow"><span>Auth</span><i>→</i><span>Cart</span><i>→</i><span>Orders</span></div>`;
       case "ai":
-        return `
-          <div class="ed-stage ed-stage--ai" aria-hidden="true">
-            <div class="ed-prompt-line"><b>INPUT</b> Summarize core CS concepts for revision</div>
-            <div class="ed-prompt-line is-out"><b>AI</b> Generating structured breakdown &amp; practice prompts...</div>
-          </div>`;
+        return `<div class="sd-art sd-art--ai"><div><b>Q</b> Explain sliding window</div><div class="is-a"><b>AI</b> Step-by-step pattern breakdown</div></div>`;
       default:
-        return `
-          <div class="ed-stage ed-stage--wide" aria-hidden="true">
-            <div class="ed-wide-cols">
-              <div><span>LAYER 01</span><strong>Frontend</strong></div>
-              <div><span>LAYER 02</span><strong>APIs</strong></div>
-              <div><span>LAYER 03</span><strong>Database</strong></div>
-              <div><span>LAYER 04</span><strong>Cloud</strong></div>
-            </div>
-          </div>`;
+        return `<div class="sd-art sd-art--flow"><span>UI</span><i>→</i><span>API</span><i>→</i><span>Cloud</span></div>`;
     }
   }
 
@@ -950,101 +926,115 @@
         ? data.projects
         : data.projects.filter((p) => String(p.year) === activeProjYear);
 
-    const rows = list
-      .map((p, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
-        const isPortfolio = p.id === "personal-portfolio";
-        const statusLabel = p.status === "in-progress" ? "In Development" : p.statusLabel;
-        const badgeCls = pdBadgeClass(p.status);
-        const variant = idx % 3; // A = split, B = typography-led, C = wide panoramic
+    // Put the first completed project (Typing Speed App) first as the Featured Showcase
+    const ordered = [...list].sort((a, b) => {
+      const rank = (x) => (x.status === "completed" ? 0 : x.status === "in-progress" ? 1 : 2);
+      return rank(a) - rank(b);
+    });
 
-        const actions = `
-          <div class="ed-actions">
-            ${
-              isPortfolio
-                ? `<a href="https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Live Site ↗</a>
-                   <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">GitHub ↗</a>`
-                : p.liveUrl
-                ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open Live App ↗</a>`
-                : ""
-            }
-            <button type="button" class="ed-case-link" data-detail-proj="${p.id}">
-              <span>View Case Study</span><span aria-hidden="true">→</span>
-            </button>
-          </div>`;
+    const featured = ordered[0];
+    const rest = ordered.slice(1);
 
-        const techInline = p.targetStack
-          .map((s) => `<span>${s}</span>`)
-          .join(`<i aria-hidden="true">·</i>`);
+    const featAccent = SD_ACCENTS[featured.status === "completed" ? 1 : 0];
+    const featIsPortfolio = featured.id === "personal-portfolio";
+    const featStatus = featured.status === "in-progress" ? "In Development" : featured.statusLabel;
 
-        if (variant === 0) {
-          // Composition A: Left editorial copy + Right large visual stage
-          return `
-            <article class="ed-project ed-project--split">
-              <div class="ed-copy">
-                <div class="ed-meta">
-                  <span class="ed-num">${num}</span>
-                  <span class="pd-year-tag">${p.yearLabel}</span>
-                  <span class="pd-badge ${badgeCls}">${statusLabel}</span>
-                </div>
-                <h3 class="ed-title">${p.title}</h3>
-                <p class="ed-desc">${p.longDesc}</p>
-                <div class="ed-tech">${techInline}</div>
-                ${actions}
+    const featuredHTML = `
+      <div class="sd-frame">
+        <svg class="sd-constellation" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="rgba(34,211,238,0.22)" stroke-width="1">
+            <line x1="60" y1="70" x2="210" y2="140"/><line x1="210" y1="140" x2="340" y2="60"/>
+            <line x1="210" y1="140" x2="180" y2="290"/><line x1="890" y1="80" x2="1040" y2="160"/>
+            <line x1="1040" y1="160" x2="1140" y2="90"/><line x1="1040" y1="160" x2="960" y2="330"/>
+            <line x1="780" y1="310" x2="960" y2="330"/>
+          </g>
+          <g fill="rgba(103,232,249,0.75)">
+            <circle cx="60" cy="70" r="3"/><circle cx="210" cy="140" r="4"/><circle cx="340" cy="60" r="2.5"/>
+            <circle cx="180" cy="290" r="3"/><circle cx="890" cy="80" r="2.5"/><circle cx="1040" cy="160" r="4" fill="#c084fc"/>
+            <circle cx="1140" cy="90" r="3"/><circle cx="960" cy="330" r="3.5" fill="#c084fc"/><circle cx="780" cy="310" r="2.5"/>
+          </g>
+        </svg>
+
+        <div class="sd-featured-grid">
+          <div class="sd-ide" aria-hidden="true">
+            <div class="sd-ide-bar"><i></i><i></i><i></i><span>${featured.id}.js</span></div>
+            <pre class="sd-ide-code"><code><span class="k">const</span> project = {
+  <span class="p">name</span>: <span class="s">"${featured.title}"</span>,
+  <span class="p">year</span>: <span class="s">"${featured.yearLabel}"</span>,
+  <span class="p">status</span>: <span class="s">"${featStatus}"</span>,
+  <span class="p">stack</span>: [${featured.targetStack.map((s) => `<span class="s">"${s}"</span>`).join(", ")}],
+  <span class="p">live</span>: ${Boolean(featured.liveUrl || featIsPortfolio)}
+};</code></pre>
+          </div>
+
+          <article class="sd-hero-card" style="--sd-rim:${featAccent.rim};--sd-glow:${featAccent.glow}">
+            <div class="sd-hero-art">${buildShowcaseVisual(featured)}</div>
+            <div class="sd-hero-body">
+              <div class="sd-meta">
+                <span class="ed-num">01</span>
+                <span class="pd-year-tag">${featured.yearLabel}</span>
+                <span class="pd-badge ${pdBadgeClass(featured.status)}">${featStatus}</span>
               </div>
-              <div class="ed-media">${buildEditorialVisual(p)}</div>
-            </article>`;
-        }
-
-        if (variant === 1) {
-          // Composition B: Typography-led dominant title row
-          return `
-            <article class="ed-project ed-project--typo">
-              <div class="ed-typo-top">
-                <span class="ed-num">${num}</span>
-                <div class="ed-meta-right">
-                  <span class="pd-year-tag">${p.yearLabel}</span>
-                  <span class="pd-badge ${badgeCls}">${statusLabel}</span>
-                </div>
+              <h3 class="sd-hero-title">${featured.title}</h3>
+              <p class="sd-hero-desc">${featured.longDesc}</p>
+              <div class="pd-chips">
+                ${featured.targetStack.map((s) => `<span class="pd-chip is-active">${s}</span>`).join("")}
               </div>
-              <h3 class="ed-title ed-title--xl">${p.title}</h3>
-              <div class="ed-typo-grid">
-                <div class="ed-typo-left">
-                  <p class="ed-desc">${p.shortDesc}</p>
-                  <div class="ed-tech">${techInline}</div>
-                  ${actions}
-                </div>
-                <div class="ed-media">${buildEditorialVisual(p)}</div>
-              </div>
-            </article>`;
-        }
-
-        // Composition C: Full-width panoramic visual above + split info underneath
-        return `
-          <article class="ed-project ed-project--panoramic">
-            <div class="ed-media ed-media--wide">${buildEditorialVisual(p)}</div>
-            <div class="ed-pano-bottom">
-              <div class="ed-pano-head">
-                <span class="ed-num">${num}</span>
-                <div>
-                  <div class="ed-meta" style="margin-bottom:8px">
-                    <span class="pd-year-tag">${p.yearLabel}</span>
-                    <span class="pd-badge ${badgeCls}">${statusLabel}</span>
-                  </div>
-                  <h3 class="ed-title">${p.title}</h3>
-                </div>
-              </div>
-              <div class="ed-pano-info">
-                <p class="ed-desc">${p.shortDesc}</p>
-                <div class="ed-tech">${techInline}</div>
-                ${actions}
+              <div class="ed-actions" style="margin-top:8px">
+                ${
+                  featured.liveUrl
+                    ? `<a href="${featured.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open Live App ↗</a>`
+                    : featIsPortfolio
+                    ? `<a href="https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Live Site ↗</a>
+                       <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">GitHub ↗</a>`
+                    : ""
+                }
+                <button type="button" class="ed-case-link" data-detail-proj="${featured.id}">
+                  <span>View Case Study</span><span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
-          </article>`;
-      })
-      .join("");
+          </article>
+        </div>
+      </div>`;
 
-    projectsPane.innerHTML = `<div class="ed-showcase">${rows}</div>`;
+    const restHTML = rest.length
+      ? `<div class="sd-deck">
+          ${rest
+            .map((p, i) => {
+              const acc = SD_ACCENTS[(i + 2) % SD_ACCENTS.length];
+              const isPort = p.id === "personal-portfolio";
+              const stLabel = p.status === "in-progress" ? "In Development" : p.statusLabel;
+              const num = String(i + 2).padStart(2, "0");
+              return `
+                <article class="sd-tile" style="--sd-rim:${acc.rim};--sd-glow:${acc.glow}">
+                  <div class="sd-tile-head">
+                    <span class="sd-tile-code">${num} · ${p.yearLabel.toUpperCase()}</span>
+                    <span class="pd-badge ${pdBadgeClass(p.status)}">${stLabel}</span>
+                  </div>
+                  <div class="sd-tile-art">${buildShowcaseVisual(p)}</div>
+                  <h3 class="sd-tile-title">${p.title}</h3>
+                  <p class="sd-tile-desc">${p.shortDesc}</p>
+                  <div class="pd-chips">${p.targetStack.slice(0, 3).map((s) => `<span class="pd-chip">${s}</span>`).join("")}</div>
+                  <div class="sd-tile-foot">
+                    ${
+                      isPort
+                        ? `<a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="sd-mini-link">GitHub ↗</a>`
+                        : p.liveUrl
+                        ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="sd-mini-link">Open App ↗</a>`
+                        : `<span class="sd-mini-muted">Planned</span>`
+                    }
+                    <button type="button" class="ed-case-link" data-detail-proj="${p.id}">
+                      <span>Case Study</span><span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </article>`;
+            })
+            .join("")}
+        </div>`
+      : "";
+
+    projectsPane.innerHTML = featuredHTML + restHTML;
     projectsPane.querySelectorAll("[data-detail-proj]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const proj = data.projects.find((pr) => pr.id === btn.dataset.detailProj);
@@ -1355,19 +1345,29 @@
 
   function openModal(proj) {
     if (!modal || !modalContent) return;
+    const isPort = proj.id === "personal-portfolio";
     modalContent.innerHTML = `
-      <span class="gp-badge">${proj.yearLabel} · ${proj.statusLabel}</span>
+      <div class="sd-modal-preview">${buildShowcaseVisual(proj)}</div>
+      <div class="sd-meta" style="margin-top:18px">
+        <span class="pd-year-tag">${proj.yearLabel}</span>
+        <span class="pd-badge ${pdBadgeClass(proj.status)}">${proj.status === "in-progress" ? "In Development" : proj.statusLabel}</span>
+      </div>
       <h3 class="modal-title" id="modal-title">${proj.title}</h3>
-      <p style="color:#bcc2d2;margin-bottom:20px">${proj.longDesc}</p>
-      ${
-        proj.liveUrl
-          ? `<div style="margin-bottom:20px"><a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open Live App ↗</a></div>`
-          : ""
-      }
-      <p class="mono-kicker">WHAT I AIM TO LEARN</p>
-      <ul class="detail-list" style="margin-bottom:20px">${proj.learningGoals.map((g) => `<li>${g}</li>`).join("")}</ul>
-      <p class="mono-kicker">PLANNED STACK</p>
-      <div class="gp-chips">${proj.targetStack.map((s) => `<span class="gp-chip">${s}</span>`).join("")}</div>
+      <p style="color:#b4bccb;margin-bottom:20px;line-height:1.65">${proj.longDesc}</p>
+      <div class="ed-actions" style="margin-bottom:24px">
+        ${
+          proj.liveUrl
+            ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open Live App ↗</a>`
+            : isPort
+            ? `<a href="https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Live Site ↗</a>
+               <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">GitHub Repo ↗</a>`
+            : ""
+        }
+      </div>
+      <p class="mono-kicker">KEY LEARNING GOALS &amp; FEATURES</p>
+      <ul class="detail-list" style="margin:8px 0 22px">${proj.learningGoals.map((g) => `<li>${g}</li>`).join("")}</ul>
+      <p class="mono-kicker">TECHNOLOGIES</p>
+      <div class="gp-chips" style="margin-top:8px">${proj.targetStack.map((s) => `<span class="gp-chip is-live">${s}</span>`).join("")}</div>
     `;
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");

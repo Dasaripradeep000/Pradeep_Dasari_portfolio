@@ -705,6 +705,11 @@
   const totalPanels = panels.length;
   let scrollTriggerInstance = null;
 
+  let targetProgress = 0;
+  let smoothProgress = 0;
+  let lastRenderedProgress = -1;
+  let cachedIsMobile = window.innerWidth < 760;
+
   function applyPanelTransforms(progress) {
     threeState.progress = progress;
     const scaled = progress * (totalPanels - 1);
@@ -714,7 +719,7 @@
       counterEl.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(totalPanels).padStart(2, "0")}`;
     }
     if (barFillEl) {
-      barFillEl.style.width = `${(progress * 100).toFixed(1)}%`;
+      barFillEl.style.width = `${(progress * 100).toFixed(2)}%`;
     }
 
     railBtns.forEach((btn, idx) => btn.classList.toggle("is-active", idx === activeIdx));
@@ -726,20 +731,18 @@
       threeState.targetColorB = new THREE.Color(activeDef.colorB);
     }
 
-    // Continuous physical 3D rotation, Z-depth, dynamic reflection sweep & depth blur per panel
-    const isMobile = window.innerWidth < 760;
+    // GPU-only 3D transforms & opacity (zero per-frame filter blur repaints = silky 60fps!)
+    const isMobile = cachedIsMobile;
     const spreadX = isMobile ? 44 : 340;
     const zBack = isMobile ? 360 : 520;
     const zFront = isMobile ? 290 : 440;
-    const maxRotY = isMobile ? 16 : 40;
+    const maxRotY = isMobile ? 16 : 38;
 
     panels.forEach((panel, i) => {
-      // offset: 0 = dead-center focused, negative = already rotated past camera, positive = emerging from deep behind
       const offset = i - scaled;
       const abs = Math.abs(offset);
 
-      const isFocused = abs < 0.45;
-      panel.classList.toggle("is-focused", isFocused);
+      panel.classList.toggle("is-focused", abs < 0.45);
 
       if (abs > (isMobile ? 0.92 : 2.3)) {
         panel.style.opacity = "0";
@@ -748,13 +751,10 @@
       }
       panel.style.visibility = "visible";
 
-      // Dynamic reflection sweeps across glass surface as panel rotates in 3D
+      // Dynamic reflection sweeps smoothly across glass surface
       const sheenX = -26 + Math.max(-1.6, Math.min(1.6, -offset)) * 34;
-      const depthBlur = abs < 0.35 ? 0 : Math.min(5.5, (abs - 0.35) * 3.4);
       panel.style.setProperty("--sheen-x", `${sheenX.toFixed(1)}%`);
-      panel.style.setProperty("--depth-blur", `${depthBlur.toFixed(2)}px`);
 
-      // Dramatic alternating emergence angles in true 3D space
       const side = i % 2 === 0 ? 1 : -1;
       let tx = 0;
       let ty = 0;
@@ -766,26 +766,24 @@
       let opacity = 1;
 
       if (offset >= 0) {
-        // Emerging from deep inside the particle column toward viewer
         tx = Math.sin(offset * 0.9) * spreadX * side;
         ty = -offset * (isMobile ? 18 : 28);
         tz = -offset * zBack;
         rotY = offset * maxRotY * side;
         rotX = offset * (isMobile ? 6 : 9);
-        rotZ = offset * (isMobile ? 1.5 : 2.6) * side;
-        scale = Math.max(0.58, 1 - offset * 0.2);
+        rotZ = offset * (isMobile ? 1.5 : 2.4) * side;
+        scale = Math.max(0.6, 1 - offset * 0.2);
         opacity = isMobile
           ? Math.max(0, 1 - Math.pow(offset / 0.88, 1.4))
           : Math.max(0, 1 - Math.pow(offset / 2.15, 1.55));
       } else {
-        // Rotating smoothly past the viewer and exiting out of frame
         const past = Math.abs(offset);
         tx = -Math.sin(past * 0.9) * spreadX * side;
         ty = past * (isMobile ? 24 : 36);
         tz = past * zFront;
         rotY = -past * (maxRotY + 4) * side;
         rotX = -past * (isMobile ? 5 : 8);
-        rotZ = -past * (isMobile ? 1.4 : 2.4) * side;
+        rotZ = -past * (isMobile ? 1.4 : 2.2) * side;
         scale = 1 + past * 0.12;
         opacity = isMobile
           ? Math.max(0, 1 - Math.pow(past / 0.72, 1.3))
@@ -794,9 +792,26 @@
 
       panel.style.opacity = opacity.toFixed(3);
       panel.style.zIndex = String(Math.round(30 - abs * 10));
-      panel.style.transform = `translate(-50%, -50%) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      panel.style.transform = `translate3d(calc(-50% + ${tx.toFixed(2)}px), calc(-50% + ${ty.toFixed(2)}px), ${tz.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     });
   }
+
+  // Silky damped inertia loop (melts discrete wheel ticks into fluid 60fps glide!)
+  (function smoothSlideLoop() {
+    requestAnimationFrame(smoothSlideLoop);
+    if (document.hidden) return;
+    const diff = targetProgress - smoothProgress;
+    if (Math.abs(diff) > 0.00015 || Math.abs(smoothProgress - lastRenderedProgress) > 0.00015) {
+      smoothProgress += diff * 0.085;
+      lastRenderedProgress = smoothProgress;
+      applyPanelTransforms(smoothProgress);
+    }
+  })();
+
+  window.addEventListener("resize", () => {
+    cachedIsMobile = window.innerWidth < 760;
+    applyPanelTransforms(smoothProgress);
+  });
 
   // Initial pose before ScrollTrigger mounts
   applyPanelTransforms(0);
@@ -806,21 +821,21 @@
     scrollTriggerInstance = ScrollTrigger.create({
       trigger: "#experience",
       start: "top top",
-      end: `+=${(totalPanels - 1) * 78}%`,
+      end: `+=${(totalPanels - 1) * 96}%`,
       pin: true,
-      scrub: 0.9,
+      scrub: true,
       anticipatePin: 1,
-      onUpdate: (self) => applyPanelTransforms(self.progress)
+      onUpdate: (self) => {
+        targetProgress = self.progress;
+      }
     });
   } else {
-    // Graceful scroll fallback if CDN blocked
     window.addEventListener(
       "scroll",
       () => {
         const sec = document.getElementById("experience");
         if (!sec) return;
-        const p = Math.max(0, Math.min(1, (window.scrollY - sec.offsetTop) / Math.max(1, sec.offsetHeight)));
-        applyPanelTransforms(p);
+        targetProgress = Math.max(0, Math.min(1, (window.scrollY - sec.offsetTop) / Math.max(1, sec.offsetHeight)));
       },
       { passive: true }
     );
@@ -837,8 +852,6 @@
       }
     });
   });
-
-  window.addEventListener("resize", () => applyPanelTransforms(threeState.progress));
 
   /* ========================================================================
      5. REDESIGNED BELOW-3D SECTIONS: Projects Gallery, Interactive Timeline,

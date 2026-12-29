@@ -806,17 +806,55 @@
   window.addEventListener("resize", () => applyPanelTransforms(threeState.progress));
 
   /* ========================================================================
-     5. IMMEDIATELY VISIBLE PROJECTS, ROADMAP & SKILLS SECTIONS
+     5. REDESIGNED BELOW-3D SECTIONS: Projects Gallery, Interactive Timeline,
+        Skills Dashboard & Coding Profiles (All strictly real data!)
      ======================================================================== */
+  const pdIcons = {
+    code: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    layout: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+    server: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>`,
+    database: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>`,
+    cpu: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>`,
+    wrench: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+    target: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/></svg>`,
+    github: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`,
+    leetcode: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><line x1="12" y1="12" x2="21" y2="12"/><path d="M16 7l3 5-3 5"/></svg>`
+  };
+
+  function pdBadgeClass(status) {
+    if (status === "completed") return "is-done";
+    if (status === "current" || status === "in-progress") return "is-active";
+    return "";
+  }
+
+  function buildProjectPreview(type) {
+    switch (type) {
+      case "portfolio":
+        return `
+          <div class="pd-mock pd-mock-featured" aria-hidden="true">
+            <div class="pd-mock-bar"><i></i><i></i><i></i><span class="pd-mock-url">dasaripradeep000.github.io/Pradeep_Dasari_portfolio</span></div>
+            <div class="pd-mock-stage">
+              <strong>PORTFOLIO</strong>
+              <span>Three.js · GSAP ScrollTrigger · Year 01</span>
+            </div>
+          </div>`;
+      case "typing":
+        return `<div class="pd-mock" aria-hidden="true"><div class="pd-mock-bar"><i></i><i></i><i></i></div><div class="pd-mock-lines"><span class="accent"></span><span></span><span class="short"></span></div></div>`;
+      case "dashboard":
+        return `<div class="pd-mock" aria-hidden="true"><div class="pd-mock-bar"><i></i><i></i><i></i></div><div class="pd-mock-grid3"><span style="height:44%"></span><span style="height:76%"></span><span style="height:60%"></span></div></div>`;
+      case "ecommerce":
+        return `<div class="pd-mock" aria-hidden="true"><div class="pd-mock-bar"><i></i><i></i><i></i></div><div class="pd-mock-grid3"><span style="height:78%"></span><span style="height:78%"></span><span style="height:78%"></span></div></div>`;
+      case "ai":
+        return `<div class="pd-mock" aria-hidden="true"><div class="pd-mock-bar"><i></i><i></i><i></i></div><div class="pd-mock-chat"><div class="u">Ask concept...</div><div class="a">Structured explanation ready</div></div></div>`;
+      default:
+        return `<div class="pd-mock" aria-hidden="true"><div class="pd-mock-bar"><i></i><i></i><i></i></div><div class="pd-mock-arch"><span>Client</span><span class="hi">API</span><span>DB</span><span>Auth</span><span class="hi">Scale</span><span>Cloud</span></div></div>`;
+    }
+  }
+
+  /* ---- 5A. Projects & Milestones Gallery ---- */
   const roadmapPane = document.getElementById("detail-panel-roadmap");
   const skillsPane = document.getElementById("detail-panel-skills");
   const projectsPane = document.getElementById("detail-panel-projects");
-
-  function statusClass(status) {
-    if (status === "completed") return "is-done";
-    if (status === "current" || status === "in-progress") return "is-live";
-    return "";
-  }
 
   let activeProjYear = "all";
   function renderProjectsGrid() {
@@ -826,19 +864,68 @@
         ? data.projects
         : data.projects.filter((p) => String(p.year) === activeProjYear);
 
-    projectsPane.innerHTML = `<div class="detail-grid detail-grid--3">${list
-      .map(
-        (p) => `
-          <article class="detail-card ${p.status === "in-progress" ? "is-current-card" : ""}">
-            <span class="status-pill-inline ${statusClass(p.status)}">${p.yearLabel} · ${p.statusLabel}</span>
-            <h3>${p.title}</h3>
-            <p>${p.shortDesc}</p>
-            <div class="gp-chips" style="margin-bottom:14px">${p.targetStack.map((s) => `<span class="gp-chip">${s}</span>`).join("")}</div>
-            <button type="button" class="pill-btn" data-detail-proj="${p.id}">View Brief ↗</button>
-          </article>`
-      )
-      .join("")}</div>`;
+    const cards = list
+      .map((p, idx) => {
+        const isFeatured = p.id === "personal-portfolio" && activeProjYear === "all";
+        const isPortfolio = p.id === "personal-portfolio";
+        const statusLabel = p.status === "in-progress" ? "In Development" : p.statusLabel;
 
+        if (isFeatured) {
+          return `
+            <article class="pd-project-featured">
+              <div class="pd-featured-body">
+                <div>
+                  <div class="pd-featured-meta">
+                    <span class="pd-badge is-active">${statusLabel}</span>
+                    <span class="pd-year-tag">${p.yearLabel} · Featured Build</span>
+                  </div>
+                  <h3 class="pd-project-title" style="margin-top:16px">${p.title}</h3>
+                  <p class="pd-project-desc">${p.longDesc}</p>
+                </div>
+                <div>
+                  <div class="pd-chips" style="margin-bottom:20px">
+                    ${p.targetStack.map((s) => `<span class="pd-chip is-active">${s}</span>`).join("")}
+                    <span class="pd-chip is-active">Three.js</span>
+                    <span class="pd-chip is-active">GSAP</span>
+                  </div>
+                  <div class="pd-project-actions">
+                    <a href="https://dasaripradeep000.github.io/Pradeep_Dasari_portfolio/" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Live Site ↗</a>
+                    <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">GitHub Repo ↗</a>
+                    <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm" data-detail-proj="${p.id}">Case Study</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pd-featured-preview">${buildProjectPreview(p.mockup)}</div>
+            </article>`;
+        }
+
+        return `
+          <article class="pd-project-card">
+            <div class="pd-card-preview">${buildProjectPreview(p.mockup)}</div>
+            <div class="pd-card-body">
+              <div class="pd-featured-meta">
+                <span class="pd-badge ${pdBadgeClass(p.status)}">${statusLabel}</span>
+                <span class="pd-year-tag">${p.yearLabel}</span>
+              </div>
+              <h3 class="pd-card-title">${p.title}</h3>
+              <p class="pd-card-desc">${p.shortDesc}</p>
+              <div class="pd-chips">
+                ${p.targetStack.map((s) => `<span class="pd-chip ${isPortfolio ? "is-active" : ""}">${s}</span>`).join("")}
+              </div>
+              <div class="pd-card-foot">
+                ${
+                  isPortfolio
+                    ? `<a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">GitHub ↗</a>`
+                    : `<span class="pd-year-tag">Proposed Milestone</span>`
+                }
+                <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm" data-detail-proj="${p.id}">View Brief ↗</button>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    projectsPane.innerHTML = `<div class="pd-projects-grid">${cards}</div>`;
     projectsPane.querySelectorAll("[data-detail-proj]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const proj = data.projects.find((pr) => pr.id === btn.dataset.detailProj);
@@ -847,87 +934,243 @@
     });
   }
 
-  document.querySelectorAll("#project-filters .d-tab").forEach((btn) => {
+  document.querySelectorAll("#project-filters .pd-filter").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeProjYear = btn.dataset.year;
-      document.querySelectorAll("#project-filters .d-tab").forEach((b) => b.classList.remove("is-active"));
+      document.querySelectorAll("#project-filters .pd-filter").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       renderProjectsGrid();
     });
   });
 
-  if (roadmapPane) {
-    roadmapPane.innerHTML = `<div class="detail-grid">${data.roadmap
-      .map(
-        (r) => `
-          <article class="detail-card ${r.status === "current" ? "is-current-card" : ""}">
-            <span class="status-pill-inline ${statusClass(r.status)}">${r.code} · ${r.statusLabel}</span>
-            <h3>${r.title}</h3>
-            <p>${r.summary}</p>
-            <ul class="detail-list">${r.goals
-              .map(
-                (g) =>
-                  `<li><span style="color:${g.status === "completed" ? "#34d399" : g.status === "current" ? "#67e8f9" : "inherit"}">${g.label}</span></li>`
-              )
-              .join("")}</ul>
-          </article>`
-      )
-      .join("")}</div>`;
+  /* ---- 5B. Interactive Four-Year Learning Roadmap Timeline ---- */
+  const roadmapTitles = {
+    1: "Foundations",
+    2: "Development & Engineering",
+    3: "Advanced Engineering & Specialization",
+    4: "Industry Readiness & Major Projects"
+  };
+  let selectedRoadmapYear = 1;
+
+  function renderRoadmapTimeline() {
+    if (!roadmapPane) return;
+    const activeYear = data.roadmap.find((r) => r.year === selectedRoadmapYear) || data.roadmap[0];
+
+    roadmapPane.innerHTML = `
+      <div class="pd-timeline-track" role="tablist" aria-label="Academic year timeline">
+        ${data.roadmap
+          .map(
+            (r) => `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${r.year === selectedRoadmapYear}"
+                class="pd-year-node ${r.year === selectedRoadmapYear ? "is-active" : ""} ${r.status === "current" ? "is-current" : ""}"
+                data-rm-year="${r.year}"
+              >
+                <div class="pd-year-top">
+                  <span class="pd-year-code">${r.code}</span>
+                  <i class="pd-dot ${r.status === "current" ? "is-active" : "is-plan"}"></i>
+                </div>
+                <div class="pd-year-node-title">${roadmapTitles[r.year] || r.title}</div>
+                <div class="pd-year-status">${r.status === "current" ? "Current Stage" : r.statusLabel}</div>
+              </button>`
+          )
+          .join("")}
+      </div>
+
+      <article class="pd-timeline-detail">
+        <div>
+          <span class="pd-badge ${pdBadgeClass(activeYear.status)}">${activeYear.code} · ${activeYear.status === "current" ? "Active Year" : activeYear.statusLabel}</span>
+          <h3>${roadmapTitles[activeYear.year] || activeYear.title}</h3>
+          <p>${activeYear.summary}</p>
+        </div>
+        <ul class="pd-goal-list">
+          ${activeYear.goals
+            .map((g) => `<li class="${g.status === "current" ? "is-current" : ""}"><i></i><span>${g.label}</span></li>`)
+            .join("")}
+        </ul>
+      </article>
+    `;
+
+    roadmapPane.querySelectorAll("[data-rm-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedRoadmapYear = Number(btn.dataset.rmYear);
+        renderRoadmapTimeline();
+      });
+    });
   }
+
+  /* ---- 5C. Technical Skills Dashboard (7 Clean Categories, Zero Fake %) ---- */
+  const skillDashboard = [
+    {
+      title: "Programming Languages",
+      icon: "code",
+      items: [
+        { name: "Java", status: "current" },
+        { name: "JavaScript", status: "current" },
+        { name: "Python", status: "planned" }
+      ]
+    },
+    {
+      title: "Frontend Development",
+      icon: "layout",
+      items: [
+        { name: "HTML5", status: "current" },
+        { name: "CSS3", status: "current" },
+        { name: "JavaScript", status: "current" },
+        { name: "React", status: "planned" }
+      ]
+    },
+    {
+      title: "Backend Development",
+      icon: "server",
+      items: [
+        { name: "Node.js", status: "planned" },
+        { name: "Express.js", status: "planned" },
+        { name: "REST APIs", status: "planned" }
+      ]
+    },
+    {
+      title: "Databases",
+      icon: "database",
+      items: [
+        { name: "SQL", status: "planned" },
+        { name: "MongoDB", status: "planned" },
+        { name: "Database Design", status: "planned" }
+      ]
+    },
+    {
+      title: "Computer Science Fundamentals",
+      icon: "cpu",
+      items: [
+        { name: "DSA", status: "current" },
+        { name: "DBMS", status: "planned" },
+        { name: "Operating Systems", status: "planned" },
+        { name: "Computer Networks", status: "planned" }
+      ]
+    },
+    {
+      title: "Development Tools",
+      icon: "wrench",
+      items: [
+        { name: "Git", status: "current" },
+        { name: "GitHub", status: "current" },
+        { name: "VS Code", status: "current" }
+      ]
+    },
+    {
+      title: "Problem Solving",
+      icon: "target",
+      items: [
+        { name: "Algorithmic Thinking", status: "current" },
+        { name: "LeetCode Practice", status: "current" },
+        { name: "System Design", status: "planned" }
+      ]
+    }
+  ];
 
   let activeSkillFilter = "all";
   function renderSkillsGrid() {
     if (!skillsPane) return;
-    const list = data.skillAreas
-      .map((a) => {
-        if (activeSkillFilter === "all") return a;
-        const items = a.items.filter((i) => i.status === activeSkillFilter);
-        return items.length ? { ...a, items } : null;
+    const list = skillDashboard
+      .map((cat) => {
+        if (activeSkillFilter === "all") return cat;
+        const items = cat.items.filter((i) => i.status === activeSkillFilter);
+        return items.length ? { ...cat, items } : null;
       })
       .filter(Boolean);
 
-    skillsPane.innerHTML = `<div class="detail-grid detail-grid--3">${list
+    skillsPane.innerHTML = list
       .map(
-        (a) => `
-          <article class="detail-card">
-            <h3>${a.area}</h3>
-            <div class="gp-chips">
-              ${a.items.map((i) => `<span class="gp-chip ${i.status === "current" ? "is-live" : ""}">${i.name}</span>`).join("")}
+        (cat) => `
+          <article class="pd-skill-card">
+            <div class="pd-skill-head">
+              <h3 class="pd-skill-title">${cat.title}</h3>
+              <span class="pd-skill-icon" aria-hidden="true">${pdIcons[cat.icon] || pdIcons.code}</span>
+            </div>
+            <div class="pd-skill-rows">
+              ${cat.items
+                .map(
+                  (i) => `
+                    <div class="pd-skill-row">
+                      <span class="pd-skill-name">${i.name}</span>
+                      <span class="pd-skill-state ${i.status === "current" ? "is-current" : i.status === "completed" ? "is-done" : ""}">
+                        ${i.status === "current" ? "Active Learning" : i.status === "completed" ? "Completed / Practiced" : "Planned"}
+                      </span>
+                    </div>`
+                )
+                .join("")}
             </div>
           </article>`
       )
-      .join("")}</div>`;
+      .join("");
   }
 
-  document.querySelectorAll("#skill-filters .d-tab").forEach((btn) => {
+  document.querySelectorAll("#skill-filters .pd-filter").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeSkillFilter = btn.dataset.filter;
-      document.querySelectorAll("#skill-filters .d-tab").forEach((b) => b.classList.remove("is-active"));
+      document.querySelectorAll("#skill-filters .pd-filter").forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       renderSkillsGrid();
     });
   });
 
   renderProjectsGrid();
+  renderRoadmapTimeline();
   renderSkillsGrid();
 
-  // Coding Profiles
+  /* ---- 5D. Coding Profiles Showcase (No Fabricated Stats) ---- */
   const profilesEl = document.getElementById("profiles-grid");
   if (profilesEl) {
-    profilesEl.innerHTML = Object.values(data.profile.profiles)
-      .map(
-        (prof) => `
-          <article class="detail-card">
-            <h3>${prof.name}</h3>
-            <span class="prof-handle">${prof.handle}</span>
-            <p>${prof.description}</p>
-            <div class="prof-actions">
-              <a href="${prof.url}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--white">Open ${prof.name} ↗</a>
-              <button type="button" class="pill-btn copy-btn" data-copy="${prof.url}" data-label="${prof.name}">Copy Link</button>
-            </div>
-          </article>`
-      )
-      .join("");
+    const pattern = [0,1,0,2,1,0,0,1,2,3,1,0,1,0, 1,2,0,1,0,2,1,0,1,2,0,1,2,1, 0,0,1,2,1,0,1,2,3,1,0,0,1,2];
+    const gridCells = pattern.map((l) => `<i class="${l ? "l" + l : ""}"></i>`).join("");
+
+    profilesEl.innerHTML = `
+      <article class="pd-profile-panel">
+        <div class="pd-profile-top">
+          <div>
+            <h3 class="pd-profile-name">GitHub</h3>
+            <span class="pd-profile-handle">${data.profile.profiles.github.handle}</span>
+          </div>
+          <span class="pd-profile-icon" aria-hidden="true">${pdIcons.github}</span>
+        </div>
+        <div class="pd-profile-visual" aria-hidden="true">
+          <p class="pd-contrib-note">Illustrative visual · See live activity on GitHub</p>
+          <div class="pd-contrib-grid">${gridCells}</div>
+        </div>
+        <p class="pd-profile-desc">${data.profile.profiles.github.description}</p>
+        <div class="pd-profile-actions">
+          <a href="${data.profile.profiles.github.url}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open GitHub ↗</a>
+          <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">Portfolio Repo ↗</a>
+          <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm copy-btn" data-copy="${data.profile.profiles.github.url}" data-label="GitHub">Copy Link</button>
+        </div>
+      </article>
+
+      <article class="pd-profile-panel">
+        <div class="pd-profile-top">
+          <div>
+            <h3 class="pd-profile-name">LeetCode</h3>
+            <span class="pd-profile-handle">${data.profile.profiles.leetcode.handle}</span>
+          </div>
+          <span class="pd-profile-icon" aria-hidden="true">${pdIcons.leetcode}</span>
+        </div>
+        <div class="pd-profile-visual" aria-hidden="true">
+          <p class="pd-contrib-note">Focus areas · Practice log</p>
+          <div class="pd-chips">
+            <span class="pd-chip is-active">Data Structures</span>
+            <span class="pd-chip is-active">Algorithms</span>
+            <span class="pd-chip is-active">Java</span>
+            <span class="pd-chip">Consistency</span>
+          </div>
+        </div>
+        <p class="pd-profile-desc">${data.profile.profiles.leetcode.description}</p>
+        <div class="pd-profile-actions">
+          <a href="${data.profile.profiles.leetcode.url}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open LeetCode ↗</a>
+          <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm copy-btn" data-copy="${data.profile.profiles.leetcode.url}" data-label="LeetCode">Copy Link</button>
+        </div>
+      </article>
+    `;
 
     profilesEl.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -937,6 +1180,25 @@
           .catch(() => showToast(btn.dataset.copy));
       });
     });
+  }
+
+  /* ---- Subtle Scroll Reveal for Below-3D Sections ---- */
+  const pdReveals = document.querySelectorAll(".pd-reveal");
+  if ("IntersectionObserver" in window && pdReveals.length) {
+    const revIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            revIO.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    pdReveals.forEach((el) => revIO.observe(el));
+  } else {
+    pdReveals.forEach((el) => el.classList.add("is-in"));
   }
 
   const footerYear = document.getElementById("footer-year");
@@ -1009,12 +1271,13 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute("id");
-            hudNavLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
+            const targetHref = id === "connect" ? "#profiles" : `#${id}`;
+            hudNavLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === targetHref));
           }
         }),
       { rootMargin: "-30% 0px -55% 0px" }
     );
-    ["hero", "experience", "projects", "roadmap", "skills", "profiles"].forEach((id) => {
+    ["hero", "experience", "projects", "roadmap", "skills", "profiles", "connect"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) spy.observe(el);
     });

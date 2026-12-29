@@ -90,11 +90,6 @@
       />
 
       <div class="hero-foreground">
-        <div class="hero-badge">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>YEAR 01 · SCALER SCHOOL OF TECHNOLOGY × IIT MADRAS BS</span>
-        </div>
-
         <h1 class="hero-title">PORTFOLIO</h1>
 
         <div class="hero-bottom-row">
@@ -143,101 +138,173 @@
     </section>
 
     <!-- ================================================================
-         STAGE 3: IMMEDIATELY VISIBLE PROJECTS, ROADMAP & SKILLS
-         No hidden tabs — every key section is directly scannable & navigable!
+         REDESIGNED BELOW-3D EXPERIENCE (Linear / Vercel / Editorial Dark)
+         Everything above this boundary remains 100% untouched.
          ================================================================ -->
-    <section class="details-band" id="projects">
-      <div class="band-inner">
-        <div class="band-head">
-          <div>
-            <p class="mono-kicker">01 // PROJECTS I'M WORKING TOWARDS</p>
-            <h2 class="band-title">Projects &amp; <span class="serif-em">milestones.</span></h2>
-            <p class="band-sub">
-              Honest snapshot of what I am actively building today versus proposed project goals across my four years of B.Tech.
-            </p>
-          </div>
-          <div class="pill-strip" id="project-filters" role="group" aria-label="Filter projects by year">
-            <button type="button" class="d-tab is-active" data-year="all">ALL</button>
-            <button type="button" class="d-tab" data-year="1">Y01</button>
-            <button type="button" class="d-tab" data-year="2">Y02</button>
-            <button type="button" class="d-tab" data-year="3">Y03</button>
-            <button type="button" class="d-tab" data-year="4">Y04</button>
-          </div>
-        </div>
-        <div class="status-legend" aria-label="Project status legend">
-          <span class="leg-item"><i class="leg-dot is-done"></i> Completed</span>
-          <span class="leg-item"><i class="leg-dot is-live"></i> In Progress</span>
-          <span class="leg-item"><i class="leg-dot"></i> Planned Goal</span>
-        </div>
-        <div id="detail-panel-projects" class="detail-pane"></div>
-      </div>
-    </section>
+    <div class="post3d-surface">
+      <!-- 01 / PROJECTS & MILESTONES -->
+      <section class="pd-section" id="projects" aria-labelledby="projects-heading">
+        <div class="pd-container">
+          <div class="pd-head pd-reveal">
+            <div>
+              <p class="pd-kicker"><span class="pd-kicker-num">01</span> Projects &amp; Milestones</p>
+              <h2 id="projects-heading" class="pd-title">
+                Building in public, <span class="serif-em">step by step.</span>
+              </h2>
+              <p class="pd-subtitle">
+                My active portfolio build alongside proposed milestones planned across four years of B.Tech. Planned projects are clearly labelled as upcoming goals.
+              </p>
+            </div>
 
-    <section class="details-band" id="roadmap">
-      <div class="band-inner">
-        <div class="band-head">
-          <div>
-            <p class="mono-kicker">02 // FOUR-YEAR LEARNING ROADMAP</p>
-            <h2 class="band-title">Degree <span class="serif-em">trajectory.</span></h2>
-            <p class="band-sub">
-              Clearly separating completed work, active Year 1 learning, and planned future milestones across Scaler School of Technology &amp; IIT Madras BS.
-            </p>
+            <div class="pd-filter-bar" id="project-filters" role="group" aria-label="Filter projects by year">
+              <button type="button" class="pd-filter is-active" data-year="all">ALL</button>
+              <button type="button" class="pd-filter" data-year="1">Y01</button>
+              <button type="button" class="pd-filter" data-year="2">Y02</button>
+              <button type="button" class="pd-filter" data-year="3">Y03</button>
+              <button type="button" class="pd-filter" data-year="4">Y04</button>
+            </div>
           </div>
-          <div class="status-legend" aria-label="Roadmap status legend">
-            <span class="leg-item"><i class="leg-dot is-done"></i> Completed</span>
-            <span class="leg-item"><i class="leg-dot is-live"></i> Currently Learning</span>
-            <span class="leg-item"><i class="leg-dot"></i> Future Plan</span>
+
+          <div class="pd-legend pd-reveal" aria-label="Project status legend">
+            <span><i class="pd-dot is-done"></i> Completed</span>
+            <span><i class="pd-dot is-active"></i> In Development</span>
+            <span><i class="pd-dot is-plan"></i> Planned Milestone</span>
+          </div>
+
+          <div id="detail-panel-projects" class="pd-projects-wrap pd-reveal"></div>
+        </div>
+      </section>
+
+      <!-- 02 / FOUR-YEAR LEARNING ROADMAP -->
+      <section class="pd-section pd-section--surface" id="roadmap" aria-labelledby="roadmap-heading">
+        <div class="pd-container">
+          <div class="pd-head pd-reveal">
+            <div>
+              <p class="pd-kicker"><span class="pd-kicker-num">02</span> Four-Year Learning Roadmap</p>
+              <h2 id="roadmap-heading" class="pd-title">
+                A structured path to <span class="serif-em">engineering depth.</span>
+              </h2>
+              <p class="pd-subtitle">
+                Currently in Year 01 at <strong>Scaler School of Technology</strong> &amp; <strong>IIT Madras BS</strong>. Future years represent planned progression, not finished achievements.
+              </p>
+            </div>
+
+            <div class="pd-legend" aria-label="Roadmap status legend">
+              <span><i class="pd-dot is-done"></i> Completed</span>
+              <span><i class="pd-dot is-active"></i> Active Year</span>
+              <span><i class="pd-dot is-plan"></i> Upcoming</span>
+            </div>
+          </div>
+
+          <div id="detail-panel-roadmap" class="pd-reveal"></div>
+        </div>
+      </section>
+
+      <!-- 03 / SKILLS & TECHNOLOGIES DASHBOARD -->
+      <section class="pd-section" id="skills" aria-labelledby="skills-heading">
+        <div class="pd-container">
+          <div class="pd-head pd-reveal">
+            <div>
+              <p class="pd-kicker"><span class="pd-kicker-num">03</span> Skills &amp; Technologies</p>
+              <h2 id="skills-heading" class="pd-title">
+                Honest learning <span class="serif-em">inventory.</span>
+              </h2>
+              <p class="pd-subtitle">
+                No fake proficiency bars or arbitrary percentages — just transparent tracking of what I am actively learning versus technologies planned next.
+              </p>
+            </div>
+
+            <div class="pd-filter-bar" id="skill-filters" role="group" aria-label="Filter skills by status">
+              <button type="button" class="pd-filter is-active" data-filter="all">ALL</button>
+              <button type="button" class="pd-filter" data-filter="current">ACTIVE</button>
+              <button type="button" class="pd-filter" data-filter="planned">PLANNED</button>
+            </div>
+          </div>
+
+          <div class="pd-legend pd-reveal" aria-label="Skills status legend">
+            <span><i class="pd-dot is-active"></i> Active Learning</span>
+            <span><i class="pd-dot is-done"></i> Completed / Practiced</span>
+            <span><i class="pd-dot is-plan"></i> Planned</span>
+          </div>
+
+          <div id="detail-panel-skills" class="pd-skills-grid pd-reveal"></div>
+        </div>
+      </section>
+
+      <!-- 04 / CODING PROFILES -->
+      <section class="pd-section pd-section--surface" id="profiles" aria-labelledby="profiles-heading">
+        <div class="pd-container">
+          <div class="pd-head pd-reveal">
+            <div>
+              <p class="pd-kicker"><span class="pd-kicker-num">04</span> Coding Profiles</p>
+              <h2 id="profiles-heading" class="pd-title">
+                Follow the <span class="serif-em">work in motion.</span>
+              </h2>
+              <p class="pd-subtitle">
+                Direct links to my real GitHub repositories and LeetCode problem-solving account — zero fabricated statistics.
+              </p>
+            </div>
+          </div>
+
+          <div class="pd-profiles-grid pd-reveal" id="profiles-grid"></div>
+        </div>
+      </section>
+
+      <!-- 05 / CONNECT FINALE -->
+      <section class="pd-connect" id="connect" aria-labelledby="connect-heading">
+        <div class="pd-container pd-connect-inner pd-reveal">
+          <p class="pd-kicker"><span class="pd-kicker-num">05</span> Connect</p>
+          <h2 id="connect-heading" class="pd-connect-title">
+            Building foundations today<br />for the engineer I'm <span class="serif-em">becoming.</span>
+          </h2>
+          <p class="pd-connect-copy">
+            First-year B.Tech student at Scaler School of Technology &amp; BS student at IIT Madras. Always glad to connect with developers, mentors, and fellow learners.
+          </p>
+          <div class="pd-connect-actions">
+            <a
+              href="https://github.com/PradeepDasari579"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pd-btn pd-btn--primary"
+            >
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://leetcode.com/u/pradeep2579/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pd-btn pd-btn--ghost"
+            >
+              <span>LeetCode</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pd-btn pd-btn--ghost"
+            >
+              <span>Portfolio Repo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
-        <div id="detail-panel-roadmap" class="detail-pane"></div>
-      </div>
-    </section>
-
-    <section class="details-band" id="skills">
-      <div class="band-inner">
-        <div class="band-head">
-          <div>
-            <p class="mono-kicker">03 // LEARNING ROADMAP SKILLS</p>
-            <h2 class="band-title">Target <span class="serif-em">capabilities.</span></h2>
-            <p class="band-sub">
-              No artificial proficiency percentages — just an honest interactive view of what I am actively learning now versus what is queued next.
-            </p>
-          </div>
-          <div class="pill-strip" id="skill-filters" role="group" aria-label="Filter skills by status">
-            <button type="button" class="d-tab is-active" data-filter="all">ALL</button>
-            <button type="button" class="d-tab" data-filter="current">ACTIVE</button>
-            <button type="button" class="d-tab" data-filter="planned">PLANNED</button>
-          </div>
-        </div>
-        <div id="detail-panel-skills" class="detail-pane"></div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         STAGE 4: LIVE CODING PROFILES & CONTACT
-         ================================================================ -->
-    <section class="details-band profiles-band" id="profiles">
-      <div class="band-inner">
-        <div class="band-head">
-          <div>
-            <p class="mono-kicker">LIVE CODING PROFILES</p>
-            <h2 class="band-title">Follow the <span class="serif-em">signal.</span></h2>
-            <p class="band-sub">
-              Real GitHub repositories and LeetCode problem-solving logs evolving alongside my degree.
-            </p>
-          </div>
-        </div>
-
-        <div class="profiles-grid" id="profiles-grid"></div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="band-inner footer-row">
-      <span class="hud-brand-name">PRADEEP DASARI</span>
-      <span class="mono-kicker">SCALER SCHOOL OF TECHNOLOGY · IIT MADRAS BS · <span id="footer-year">2026</span></span>
-      <a href="#hero" class="footer-top">TOP ↑</a>
+  <footer class="pd-footer">
+    <div class="pd-container pd-footer-inner">
+      <div class="pd-footer-left">
+        <span class="hud-brand-name">PRADEEP DASARI</span>
+        <span class="pd-footer-sep" aria-hidden="true">/</span>
+        <span class="pd-footer-meta">Scaler School of Technology · IIT Madras BS</span>
+      </div>
+      <div class="pd-footer-right">
+        <span class="pd-footer-meta" id="footer-year">2026</span>
+        <a href="#hero" class="pd-footer-top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 

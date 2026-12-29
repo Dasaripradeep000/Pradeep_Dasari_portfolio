@@ -1419,9 +1419,9 @@ footer {
 .post3d-surface {
   position: relative;
   z-index: 6;
-  background: rgba(6, 7, 10, 0.32);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -48px 120px rgba(0, 0, 0, 0.55);
+  background: transparent;
+  border-top: none;
+  box-shadow: none;
 }
 
 .pd-container {

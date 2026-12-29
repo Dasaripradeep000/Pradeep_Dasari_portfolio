@@ -276,7 +276,8 @@
     }
 
     // Central Vertical Colourful Particle Column (Double-Helix Ribbon + Organic Nebula)
-    const COUNT = window.innerWidth < 760 ? 1500 : 2800;
+    const isMobile = window.innerWidth < 760;
+    const COUNT = isMobile ? 950 : 2400;
     const positions = new Float32Array(COUNT * 3);
     const colors = new Float32Array(COUNT * 3);
     const baseData = [];
@@ -367,6 +368,8 @@
     const curTintB = new THREE.Color(0xa78bfa);
 
     function animate() {
+      requestAnimationFrame(animate);
+      if (document.hidden) return;
       const t = clock.getElapsedTime();
       const prog = threeState.progress;
 
@@ -399,7 +402,6 @@
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
-      requestAnimationFrame(animate);
     }
 
     animate();
@@ -436,6 +438,9 @@
     clearIntro();
     introOverlay?.classList.add("is-done");
     document.body.classList.remove("is-intro");
+    try {
+      sessionStorage.setItem("pd_intro_seen", "1");
+    } catch (_) {}
     if (assembleDotsFn) assembleDotsFn();
   }
 
@@ -457,8 +462,16 @@
     }, ms);
   }
 
-  function playIntro() {
-    if (!introOverlay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  function playIntro(force = false) {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("pd_intro_seen") === "1";
+    } catch (_) {}
+    if (
+      !introOverlay ||
+      (!force && seen) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       finishIntro();
       return;
     }
@@ -490,9 +503,15 @@
   }
 
   introSkip?.addEventListener("click", finishIntro);
+  introOverlay?.addEventListener("click", finishIntro);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && introOverlay && !introOverlay.classList.contains("is-done")) {
+      finishIntro();
+    }
+  });
   replayBtn?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    playIntro();
+    playIntro(true);
   });
 
   /* ========================================================================
@@ -593,9 +612,11 @@
     }
 
     function tick() {
-      ctx.clearRect(0, 0, w, h);
+      requestAnimationFrame(tick);
+      if (document.hidden) return;
       const rect = canvas.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        ctx.clearRect(0, 0, w, h);
         const mx = mouse.x - rect.left;
         const my = mouse.y - rect.top;
         for (let i = 0; i < dots.length; i++) {
@@ -624,7 +645,6 @@
           ctx.fillRect(p.x, p.y, p.size, p.size);
         }
       }
-      requestAnimationFrame(tick);
     }
 
     img.addEventListener("load", () => {
@@ -675,8 +695,13 @@
       threeState.targetColorB = new THREE.Color(activeDef.colorB);
     }
 
-    // Continuous physical 3D rotation & Z-depth trajectory per panel
-    const spreadX = window.innerWidth < 760 ? 210 : 340;
+    // Continuous physical 3D rotation, Z-depth, dynamic reflection sweep & depth blur per panel
+    const isMobile = window.innerWidth < 760;
+    const spreadX = isMobile ? 110 : 340;
+    const zBack = isMobile ? 360 : 520;
+    const zFront = isMobile ? 290 : 440;
+    const maxRotY = isMobile ? 22 : 40;
+
     panels.forEach((panel, i) => {
       // offset: 0 = dead-center focused, negative = already rotated past camera, positive = emerging from deep behind
       const offset = i - scaled;
@@ -692,6 +717,12 @@
       }
       panel.style.visibility = "visible";
 
+      // Dynamic reflection sweeps across glass surface as panel rotates in 3D
+      const sheenX = -26 + Math.max(-1.6, Math.min(1.6, -offset)) * 34;
+      const depthBlur = abs < 0.35 ? 0 : Math.min(5.5, (abs - 0.35) * 3.4);
+      panel.style.setProperty("--sheen-x", `${sheenX.toFixed(1)}%`);
+      panel.style.setProperty("--depth-blur", `${depthBlur.toFixed(2)}px`);
+
       // Dramatic alternating emergence angles in true 3D space
       const side = i % 2 === 0 ? 1 : -1;
       let tx = 0;
@@ -706,23 +737,23 @@
       if (offset >= 0) {
         // Emerging from deep inside the particle column toward viewer
         tx = Math.sin(offset * 0.9) * spreadX * side;
-        ty = -offset * 28;
-        tz = -offset * 520;
-        rotY = offset * 38 * side;
-        rotX = offset * 9;
-        rotZ = offset * 2.6 * side;
-        scale = Math.max(0.55, 1 - offset * 0.22);
-        opacity = Math.max(0, 1 - Math.pow(offset / 2.15, 1.6));
+        ty = -offset * (isMobile ? 18 : 28);
+        tz = -offset * zBack;
+        rotY = offset * maxRotY * side;
+        rotX = offset * (isMobile ? 6 : 9);
+        rotZ = offset * (isMobile ? 1.5 : 2.6) * side;
+        scale = Math.max(0.58, 1 - offset * 0.2);
+        opacity = Math.max(0, 1 - Math.pow(offset / 2.15, 1.55));
       } else {
         // Rotating smoothly past the viewer and exiting out of frame
         const past = Math.abs(offset);
         tx = -Math.sin(past * 0.9) * spreadX * side;
-        ty = past * 36;
-        tz = past * 440;
-        rotY = -past * 44 * side;
-        rotX = -past * 8;
-        rotZ = -past * 2.4 * side;
-        scale = 1 + past * 0.14;
+        ty = past * (isMobile ? 24 : 36);
+        tz = past * zFront;
+        rotY = -past * (maxRotY + 4) * side;
+        rotX = -past * (isMobile ? 5 : 8);
+        rotZ = -past * (isMobile ? 1.4 : 2.4) * side;
+        scale = 1 + past * 0.12;
         opacity = Math.max(0, 1 - Math.pow(past / 1.15, 1.4));
       }
 
@@ -775,46 +806,31 @@
   window.addEventListener("resize", () => applyPanelTransforms(threeState.progress));
 
   /* ========================================================================
-     5. COMPLETE BROWSABLE DETAILS (Roadmap / Skills / Projects Tabs)
+     5. IMMEDIATELY VISIBLE PROJECTS, ROADMAP & SKILLS SECTIONS
      ======================================================================== */
   const roadmapPane = document.getElementById("detail-panel-roadmap");
   const skillsPane = document.getElementById("detail-panel-skills");
   const projectsPane = document.getElementById("detail-panel-projects");
 
-  if (roadmapPane) {
-    roadmapPane.innerHTML = `<div class="detail-grid">${data.roadmap
-      .map(
-        (r) => `
-          <article class="detail-card">
-            <span class="mono-kicker">${r.code} · ${r.statusLabel}</span>
-            <h3>${r.title}</h3>
-            <p>${r.summary}</p>
-            <ul class="detail-list">${r.goals.map((g) => `<li>${g.label}</li>`).join("")}</ul>
-          </article>`
-      )
-      .join("")}</div>`;
+  function statusClass(status) {
+    if (status === "completed") return "is-done";
+    if (status === "current" || status === "in-progress") return "is-live";
+    return "";
   }
 
-  if (skillsPane) {
-    skillsPane.innerHTML = `<div class="detail-grid detail-grid--3">${data.skillAreas
-      .map(
-        (a) => `
-          <article class="detail-card">
-            <h3>${a.area}</h3>
-            <div class="gp-chips">
-              ${a.items.map((i) => `<span class="gp-chip ${i.status === "current" ? "is-live" : ""}">${i.name}</span>`).join("")}
-            </div>
-          </article>`
-      )
-      .join("")}</div>`;
-  }
+  let activeProjYear = "all";
+  function renderProjectsGrid() {
+    if (!projectsPane) return;
+    const list =
+      activeProjYear === "all"
+        ? data.projects
+        : data.projects.filter((p) => String(p.year) === activeProjYear);
 
-  if (projectsPane) {
-    projectsPane.innerHTML = `<div class="detail-grid detail-grid--3">${data.projects
+    projectsPane.innerHTML = `<div class="detail-grid detail-grid--3">${list
       .map(
         (p) => `
-          <article class="detail-card">
-            <span class="mono-kicker">${p.yearLabel} · ${p.statusLabel}</span>
+          <article class="detail-card ${p.status === "in-progress" ? "is-current-card" : ""}">
+            <span class="status-pill-inline ${statusClass(p.status)}">${p.yearLabel} · ${p.statusLabel}</span>
             <h3>${p.title}</h3>
             <p>${p.shortDesc}</p>
             <div class="gp-chips" style="margin-bottom:14px">${p.targetStack.map((s) => `<span class="gp-chip">${s}</span>`).join("")}</div>
@@ -831,16 +847,69 @@
     });
   }
 
-  document.querySelectorAll("#detail-tabs .d-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab;
-      document.querySelectorAll("#detail-tabs .d-tab").forEach((t) => t.classList.remove("is-active"));
-      tab.classList.add("is-active");
-      if (roadmapPane) roadmapPane.hidden = target !== "roadmap";
-      if (skillsPane) skillsPane.hidden = target !== "skills";
-      if (projectsPane) projectsPane.hidden = target !== "projects";
+  document.querySelectorAll("#project-filters .d-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeProjYear = btn.dataset.year;
+      document.querySelectorAll("#project-filters .d-tab").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderProjectsGrid();
     });
   });
+
+  if (roadmapPane) {
+    roadmapPane.innerHTML = `<div class="detail-grid">${data.roadmap
+      .map(
+        (r) => `
+          <article class="detail-card ${r.status === "current" ? "is-current-card" : ""}">
+            <span class="status-pill-inline ${statusClass(r.status)}">${r.code} · ${r.statusLabel}</span>
+            <h3>${r.title}</h3>
+            <p>${r.summary}</p>
+            <ul class="detail-list">${r.goals
+              .map(
+                (g) =>
+                  `<li><span style="color:${g.status === "completed" ? "#34d399" : g.status === "current" ? "#67e8f9" : "inherit"}">${g.label}</span></li>`
+              )
+              .join("")}</ul>
+          </article>`
+      )
+      .join("")}</div>`;
+  }
+
+  let activeSkillFilter = "all";
+  function renderSkillsGrid() {
+    if (!skillsPane) return;
+    const list = data.skillAreas
+      .map((a) => {
+        if (activeSkillFilter === "all") return a;
+        const items = a.items.filter((i) => i.status === activeSkillFilter);
+        return items.length ? { ...a, items } : null;
+      })
+      .filter(Boolean);
+
+    skillsPane.innerHTML = `<div class="detail-grid detail-grid--3">${list
+      .map(
+        (a) => `
+          <article class="detail-card">
+            <h3>${a.area}</h3>
+            <div class="gp-chips">
+              ${a.items.map((i) => `<span class="gp-chip ${i.status === "current" ? "is-live" : ""}">${i.name}</span>`).join("")}
+            </div>
+          </article>`
+      )
+      .join("")}</div>`;
+  }
+
+  document.querySelectorAll("#skill-filters .d-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeSkillFilter = btn.dataset.filter;
+      document.querySelectorAll("#skill-filters .d-tab").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderSkillsGrid();
+    });
+  });
+
+  renderProjectsGrid();
+  renderSkillsGrid();
 
   // Coding Profiles
   const profilesEl = document.getElementById("profiles-grid");
@@ -945,7 +1014,7 @@
         }),
       { rootMargin: "-30% 0px -55% 0px" }
     );
-    ["hero", "experience", "details", "profiles"].forEach((id) => {
+    ["hero", "experience", "projects", "roadmap", "skills", "profiles"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) spy.observe(el);
     });

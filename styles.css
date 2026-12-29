@@ -619,16 +619,20 @@ footer {
 
   /* Realistic translucent layered glass */
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.08) 100%),
-    var(--panel-tint, rgba(16, 20, 32, 0.32));
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.09) 100%),
+    var(--panel-tint, rgba(16, 20, 32, 0.34));
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-top-color: rgba(255, 255, 255, 0.54);
+  border-left-color: rgba(255, 255, 255, 0.42);
   box-shadow:
-    0 36px 100px rgba(0, 0, 0, 0.65),
-    0 0 60px var(--panel-glow, rgba(103, 232, 249, 0.16)),
-    inset 0 1px 1px rgba(255, 255, 255, 0.48),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+    0 38px 104px rgba(0, 0, 0, 0.68),
+    0 0 68px var(--panel-glow, rgba(103, 232, 249, 0.2)),
+    inset 0 1px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.32),
+    inset -1px 0 1px rgba(103, 232, 249, 0.24);
+  filter: blur(var(--depth-blur, 0px));
 
   display: flex;
   flex-direction: column;
@@ -637,19 +641,19 @@ footer {
   overflow: hidden;
 }
 
-/* Glossy glass reflection sweep */
+/* Scroll-reactive physical glass reflection sweep */
 .glass-panel-3d::before {
   content: "";
   position: absolute;
-  inset: -40%;
+  inset: -45%;
   background: linear-gradient(
-    115deg,
+    112deg,
     transparent 34%,
-    rgba(255, 255, 255, 0.22) 48%,
-    rgba(103, 232, 249, 0.14) 52%,
+    rgba(255, 255, 255, 0.24) 47%,
+    rgba(103, 232, 249, 0.16) 51%,
     transparent 64%
   );
-  transform: translateX(-20%) rotate(8deg);
+  transform: translateX(var(--sheen-x, -18%)) rotate(8deg);
   pointer-events: none;
   z-index: 0;
 }
@@ -1009,6 +1013,75 @@ footer {
   font-weight: 600;
 }
 
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.leg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-block;
+}
+
+.leg-dot.is-done {
+  background: #34d399;
+  border-color: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+}
+
+.leg-dot.is-live {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.7);
+}
+
+.status-pill-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.status-pill-inline.is-live {
+  color: var(--cyan);
+  border-color: rgba(103, 232, 249, 0.45);
+  background: rgba(103, 232, 249, 0.1);
+}
+
+.status-pill-inline.is-done {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.detail-card.is-current-card {
+  border-color: rgba(103, 232, 249, 0.36);
+  background: linear-gradient(150deg, rgba(103, 232, 249, 0.08), rgba(16, 18, 28, 0.76));
+}
+
 .detail-pane[hidden] {
   display: none;
 }
@@ -1206,8 +1279,20 @@ footer {
 
   .glass-panel-3d {
     width: 90vw;
-    min-height: 50vh;
-    padding: 24px 22px;
+    min-height: 46vh;
+    max-height: 68svh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 22px 20px;
+    gap: 14px;
+  }
+
+  .glass-panel-3d::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gp-title {
+    font-size: clamp(1.45rem, 6vw, 2.05rem);
   }
 
   .gp-grid {
@@ -1217,6 +1302,20 @@ footer {
   .stage-hud-left {
     left: 16px;
     bottom: 14px;
+  }
+
+  .stage-hud-left .skip-pill {
+    font-size: 0.56rem;
+    padding: 5px 10px;
+  }
+
+  .stage-progress-box {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .stage-bar {
+    width: 54px;
   }
 
   .stage-rail {

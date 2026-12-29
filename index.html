@@ -47,8 +47,10 @@
 
     <nav class="hud-nav" aria-label="Primary navigation">
       <a href="#hero" class="is-active">INTRO</a>
-      <a href="#experience">3D JOURNEY</a>
-      <a href="#details">ARCHIVE</a>
+      <a href="#experience">3D STAGE</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#roadmap">ROADMAP</a>
+      <a href="#skills">SKILLS</a>
       <a href="#profiles">CONNECT</a>
     </nav>
 
@@ -65,8 +67,10 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#hero">INTRO</a>
-      <a href="#experience">3D JOURNEY</a>
-      <a href="#details">ARCHIVE</a>
+      <a href="#experience">3D STAGE</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#roadmap">ROADMAP</a>
+      <a href="#skills">SKILLS</a>
       <a href="#profiles">CONNECT</a>
     </div>
   </header>
@@ -125,7 +129,7 @@
       <aside class="stage-hud-left" aria-label="3D panel chapters">
         <p class="stage-kicker">3D GLASS SEQUENCE</p>
         <div class="stage-rail" id="stage-rail"></div>
-        <a href="#details" class="skip-pill">SKIP TO FULL DETAILS ↓</a>
+        <a href="#projects" class="skip-pill">SKIP TO PROJECTS ↓</a>
       </aside>
 
       <!-- Subtle right-side scroll progress telemetry -->
@@ -139,28 +143,73 @@
     </section>
 
     <!-- ================================================================
-         STAGE 3: BROWSABLE COMPLETE DETAILS (Full interactive reference below 3D tunnel)
+         STAGE 3: IMMEDIATELY VISIBLE PROJECTS, ROADMAP & SKILLS
+         No hidden tabs — every key section is directly scannable & navigable!
          ================================================================ -->
-    <section class="details-band" id="details">
+    <section class="details-band" id="projects">
       <div class="band-inner">
         <div class="band-head">
           <div>
-            <p class="mono-kicker">COMPLETE REFERENCE ARCHIVE</p>
-            <h2 class="band-title">Four-year <span class="serif-em">overview.</span></h2>
+            <p class="mono-kicker">01 // PROJECTS I'M WORKING TOWARDS</p>
+            <h2 class="band-title">Projects &amp; <span class="serif-em">milestones.</span></h2>
             <p class="band-sub">
-              Every milestone, target skill, and proposed project in one browsable view — driven by <code>data.js</code> so you can update your progress across all four years.
+              Honest snapshot of what I am actively building today versus proposed project goals across my four years of B.Tech.
             </p>
           </div>
-          <div class="pill-strip" id="detail-tabs" role="tablist">
-            <button type="button" class="d-tab is-active" data-tab="roadmap">ROADMAP</button>
-            <button type="button" class="d-tab" data-tab="skills">SKILLS</button>
-            <button type="button" class="d-tab" data-tab="projects">PROJECTS</button>
+          <div class="pill-strip" id="project-filters" role="group" aria-label="Filter projects by year">
+            <button type="button" class="d-tab is-active" data-year="all">ALL</button>
+            <button type="button" class="d-tab" data-year="1">Y01</button>
+            <button type="button" class="d-tab" data-year="2">Y02</button>
+            <button type="button" class="d-tab" data-year="3">Y03</button>
+            <button type="button" class="d-tab" data-year="4">Y04</button>
           </div>
         </div>
+        <div class="status-legend" aria-label="Project status legend">
+          <span class="leg-item"><i class="leg-dot is-done"></i> Completed</span>
+          <span class="leg-item"><i class="leg-dot is-live"></i> In Progress</span>
+          <span class="leg-item"><i class="leg-dot"></i> Planned Goal</span>
+        </div>
+        <div id="detail-panel-projects" class="detail-pane"></div>
+      </div>
+    </section>
 
+    <section class="details-band" id="roadmap">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <p class="mono-kicker">02 // FOUR-YEAR LEARNING ROADMAP</p>
+            <h2 class="band-title">Degree <span class="serif-em">trajectory.</span></h2>
+            <p class="band-sub">
+              Clearly separating completed work, active Year 1 learning, and planned future milestones across Scaler School of Technology &amp; IIT Madras BS.
+            </p>
+          </div>
+          <div class="status-legend" aria-label="Roadmap status legend">
+            <span class="leg-item"><i class="leg-dot is-done"></i> Completed</span>
+            <span class="leg-item"><i class="leg-dot is-live"></i> Currently Learning</span>
+            <span class="leg-item"><i class="leg-dot"></i> Future Plan</span>
+          </div>
+        </div>
         <div id="detail-panel-roadmap" class="detail-pane"></div>
-        <div id="detail-panel-skills" class="detail-pane" hidden></div>
-        <div id="detail-panel-projects" class="detail-pane" hidden></div>
+      </div>
+    </section>
+
+    <section class="details-band" id="skills">
+      <div class="band-inner">
+        <div class="band-head">
+          <div>
+            <p class="mono-kicker">03 // LEARNING ROADMAP SKILLS</p>
+            <h2 class="band-title">Target <span class="serif-em">capabilities.</span></h2>
+            <p class="band-sub">
+              No artificial proficiency percentages — just an honest interactive view of what I am actively learning now versus what is queued next.
+            </p>
+          </div>
+          <div class="pill-strip" id="skill-filters" role="group" aria-label="Filter skills by status">
+            <button type="button" class="d-tab is-active" data-filter="all">ALL</button>
+            <button type="button" class="d-tab" data-filter="current">ACTIVE</button>
+            <button type="button" class="d-tab" data-filter="planned">PLANNED</button>
+          </div>
+        </div>
+        <div id="detail-panel-skills" class="detail-pane"></div>
       </div>
     </section>
 

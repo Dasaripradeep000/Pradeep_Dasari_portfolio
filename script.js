@@ -124,17 +124,18 @@
       id: "proj-2",
       code: "06",
       label: "TYPING APP",
-      badge: "YEAR 01 · PLANNED",
+      badge: "YEAR 01 · LIVE APP",
       title: data.projects[1].title,
-      edge: "#f472b6",
-      tint: "rgba(38, 16, 34, 0.38)",
-      glow: "rgba(244, 114, 182, 0.26)",
-      colorA: 0xf472b6,
-      colorB: 0xfb923c,
+      edge: "#34d399",
+      tint: "rgba(10, 32, 26, 0.4)",
+      glow: "rgba(52, 211, 153, 0.28)",
+      colorA: 0x34d399,
+      colorB: 0x67e8f9,
       body: data.projects[1].shortDesc,
-      html: `<div class="gp-chips">${data.projects[1].targetStack.map((s) => `<span class="gp-chip">${s}</span>`).join("")}</div>`,
+      html: `<div class="gp-chips">${data.projects[1].targetStack.map((s) => `<span class="gp-chip is-live">${s}</span>`).join("")}</div>`,
       projectId: data.projects[1].id,
-      meta: "FRONTEND MILESTONE"
+      liveUrl: data.projects[1].liveUrl,
+      meta: "LIVE INTERACTIVE FRONTEND PROJECT"
     },
     {
       id: "proj-3",
@@ -213,11 +214,18 @@
           </div>
           <div class="gp-foot">
             <span class="gp-meta">${p.meta}</span>
-            ${
-              p.projectId
-                ? `<button type="button" class="gp-btn" data-open-proj="${p.projectId}">View Brief ↗</button>`
-                : ""
-            }
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${
+                p.liveUrl
+                  ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="gp-btn">Open App ↗</a>`
+                  : ""
+              }
+              ${
+                p.projectId
+                  ? `<button type="button" class="gp-btn" data-open-proj="${p.projectId}">View Brief ↗</button>`
+                  : ""
+              }
+            </div>
           </div>
         </article>
       `
@@ -914,7 +922,9 @@
               </div>
               <div class="pd-card-foot">
                 ${
-                  isPortfolio
+                  p.liveUrl
+                    ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open App ↗</a>`
+                    : isPortfolio
                     ? `<a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">GitHub ↗</a>`
                     : `<span class="pd-year-tag">Proposed Milestone</span>`
                 }
@@ -1217,6 +1227,11 @@
       <span class="gp-badge">${proj.yearLabel} · ${proj.statusLabel}</span>
       <h3 class="modal-title" id="modal-title">${proj.title}</h3>
       <p style="color:#bcc2d2;margin-bottom:20px">${proj.longDesc}</p>
+      ${
+        proj.liveUrl
+          ? `<div style="margin-bottom:20px"><a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open Live App ↗</a></div>`
+          : ""
+      }
       <p class="mono-kicker">WHAT I AIM TO LEARN</p>
       <ul class="detail-list" style="margin-bottom:20px">${proj.learningGoals.map((g) => `<li>${g}</li>`).join("")}</ul>
       <p class="mono-kicker">PLANNED STACK</p>

@@ -288,13 +288,14 @@ window.PORTFOLIO_DATA = {
       title: "Typing Speed Application",
       year: 1,
       yearLabel: "Year 1",
-      status: "planned",
-      statusLabel: "Planned Goal",
+      status: "completed",
+      statusLabel: "Completed",
+      liveUrl: "projects/typing-app/",
       mockup: "typing",
       shortDesc:
         "An interactive typing platform featuring timed tests, live WPM speed, accuracy tracking, and performance statistics.",
       longDesc:
-        "A focused frontend project designed to sharpen my JavaScript event handling, real-time state updates, timer precision, and clean interactive feedback.",
+        "A focused frontend project built to sharpen JavaScript event handling, real-time state updates, timer precision, and clean interactive feedback.",
       learningGoals: [
         "Keyboard event handling and low-latency UI updates",
         "WPM, CPM, and character-level accuracy algorithms",

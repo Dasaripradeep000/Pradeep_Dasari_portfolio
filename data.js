@@ -86,6 +86,14 @@ window.PORTFOLIO_DATA = {
         description:
           "Practicing Data Structures and Algorithms systematically to sharpen problem-solving clarity and consistency.",
         tags: ["DSA", "Java", "Problem Solving"]
+      },
+      linkedin: {
+        name: "LinkedIn",
+        handle: "pradeep-d-5a972244b",
+        url: "https://www.linkedin.com/in/pradeep-d-5a972244b/",
+        description:
+          "Connect with me on LinkedIn as I document my computer science journey and engineering growth.",
+        tags: ["Connect", "Network", "Updates"]
       }
     }
   },

@@ -3,192 +3,171 @@
   if (!data) return;
 
   /* ========================================================================
-     0. BUILD 8 TRUE 3D GLASS PANELS FROM EXISTING PORTFOLIO DATA
-     Every panel carries Pradeep's real content (About, Education, Roadmap,
-     Skills, Proposed Projects, Contact) — zero invented achievements.
+     0. BUILD 6 TECHNICAL 3D GLASS PANELS (Focused on skills, learning & craft)
      ======================================================================== */
   const PANEL_DEFS = [
     {
-      id: "about",
+      id: "programming",
       code: "01",
-      label: "ABOUT",
-      badge: "IDENTITY · YEAR 01",
-      title: "Pradeep Dasari",
+      label: "FOUNDATIONS",
+      badge: "ACTIVE LEARNING",
+      title: "Programming Foundations",
       edge: "#67e8f9",
-      tint: "rgba(12, 24, 38, 0.36)",
-      glow: "rgba(103, 232, 249, 0.24)",
+      tint: "rgba(10, 22, 36, 0.4)",
+      glow: "rgba(103, 232, 249, 0.26)",
       colorA: 0x67e8f9,
-      colorB: 0xa78bfa,
-      body: data.profile.bio[0],
+      colorB: 0x38bdf8,
+      body: "Turning logical thinking into structured, efficient Java code.",
       html: `
-        <div class="gp-grid">
-          <div class="gp-mini-card"><strong>Location</strong><span>${data.profile.location}</span></div>
-          <div class="gp-mini-card"><strong>Current Stage</strong><span>${data.profile.currentStageLabel}</span></div>
-          <div class="gp-mini-card"><strong>Mission</strong><span>${data.profile.tagline}</span></div>
-          <div class="gp-mini-card"><strong>Pillars</strong><span>01 Learn · 02 Build · 03 Experiment · 04 Grow</span></div>
+        <div class="gp-visual gp-code" aria-hidden="true">
+          <span class="c-muted">// Logic &amp; iteration</span>
+          <span><b class="c-accent">while</b> (left &lt; right) {</span>
+          <span>&nbsp;&nbsp;<b class="c-accent">int</b> mid = left + (right - left) / 2;</span>
+          <span>&nbsp;&nbsp;solve(mid);</span>
+          <span>}</span>
+        </div>
+        <div class="gp-chips">
+          <span class="gp-chip is-live">Java</span>
+          <span class="gp-chip is-live">Logic Building</span>
+          <span class="gp-chip is-live">Problem Solving</span>
         </div>`,
-      meta: "B.TECH STUDENT · ASPIRING SOFTWARE ENGINEER"
+      meta: "CORE PROGRAMMING · YEAR 01"
     },
     {
-      id: "education",
+      id: "web-dev",
       code: "02",
-      label: "EDUCATION",
-      badge: "DUAL DEGREE TRACK",
-      title: "Academic Foundations",
-      edge: "#38bdf8",
-      tint: "rgba(10, 22, 42, 0.38)",
-      glow: "rgba(56, 189, 248, 0.24)",
-      colorA: 0x38bdf8,
-      colorB: 0x6366f1,
-      body: "Building computer science, programming, and mathematical depth simultaneously across two rigorous programs.",
-      html: `
-        <div class="gp-grid">
-          ${data.profile.education
-            .map(
-              (edu) => `
-                <div class="gp-mini-card">
-                  <strong>${edu.institution}</strong>
-                  <span>${edu.degree} · ${edu.badge}</span>
-                </div>`
-            )
-            .join("")}
-        </div>`,
-      meta: "SCALER SCHOOL OF TECHNOLOGY × IIT MADRAS BS"
-    },
-    {
-      id: "roadmap",
-      code: "03",
-      label: "ROADMAP",
-      badge: "FOUR-YEAR TRAJECTORY",
-      title: "Learning Roadmap",
+      label: "WEB DEV",
+      badge: "ACTIVE LEARNING",
+      title: "Web Development",
       edge: "#a78bfa",
-      tint: "rgba(26, 16, 44, 0.38)",
+      tint: "rgba(22, 16, 42, 0.4)",
       glow: "rgba(167, 139, 250, 0.26)",
       colorA: 0xa78bfa,
-      colorB: 0xf472b6,
-      body: "Structured milestones across all four years — honestly distinguishing Year 1 active foundations from future goals.",
-      html: `
-        <div class="gp-grid">
-          ${data.roadmap
-            .map(
-              (r) => `
-                <div class="gp-mini-card">
-                  <strong>${r.code} · ${r.title}</strong>
-                  <span>${r.statusLabel}</span>
-                </div>`
-            )
-            .join("")}
-        </div>`,
-      meta: "YEAR 01 ACTIVE · YEARS 02–04 PLANNED"
-    },
-    {
-      id: "skills",
-      code: "04",
-      label: "SKILLS",
-      badge: "LEARNING ROADMAP MATRIX",
-      title: "Skills I Aim to Develop",
-      edge: "#34d399",
-      tint: "rgba(10, 30, 28, 0.38)",
-      glow: "rgba(52, 211, 153, 0.22)",
-      colorA: 0x34d399,
       colorB: 0x67e8f9,
-      body: "Highlighted chips show what I am actively practicing today; others are target skills planned for upcoming semesters.",
+      body: "Building interactive interfaces through HTML, CSS, JavaScript, and DOM events.",
       html: `
+        <div class="gp-visual gp-browser" aria-hidden="true">
+          <div class="gp-browser-bar"><i></i><i></i><i></i><span>DOM · Events · UI</span></div>
+          <div class="gp-browser-grid">
+            <span class="b-box is-hi">HTML</span>
+            <span class="b-box">CSS</span>
+            <span class="b-box is-hi">JS</span>
+          </div>
+        </div>
         <div class="gp-chips">
-          ${Array.from(
-            new Map(data.skillAreas.flatMap((a) => a.items).map((i) => [i.name, i])).values()
-          )
-            .slice(0, 14)
-            .map((i) => `<span class="gp-chip ${i.status === "current" ? "is-live" : ""}">${i.name}</span>`)
-            .join("")}
+          <span class="gp-chip is-live">HTML</span>
+          <span class="gp-chip is-live">CSS</span>
+          <span class="gp-chip is-live">JavaScript</span>
+          <span class="gp-chip is-live">DOM &amp; Events</span>
         </div>`,
-      meta: "HIGHLIGHTED = CURRENTLY LEARNING"
+      meta: "INTERACTIVE INTERFACES · YEAR 01"
     },
     {
-      id: "proj-1",
-      code: "05",
-      label: "PORTFOLIO",
-      badge: "YEAR 01 · IN PROGRESS",
-      title: data.projects[0].title,
-      edge: "#e2e8f0",
-      tint: "rgba(22, 26, 36, 0.38)",
-      glow: "rgba(226, 232, 240, 0.24)",
-      colorA: 0xe2e8f0,
+      id: "dsa",
+      code: "03",
+      label: "DSA",
+      badge: "ACTIVE PRACTICE",
+      title: "Data Structures & Algorithms",
+      edge: "#f472b6",
+      tint: "rgba(34, 14, 34, 0.42)",
+      glow: "rgba(244, 114, 182, 0.26)",
+      colorA: 0xf472b6,
+      colorB: 0xa78bfa,
+      body: "Sharpening algorithmic thinking through patterns, complexity, and daily practice.",
+      html: `
+        <div class="gp-visual gp-array" aria-hidden="true">
+          <div class="gp-array-label">SLIDING WINDOW [ l .. r ]</div>
+          <div class="gp-array-cells">
+            <span>2</span><span class="is-win">4</span><span class="is-win">1</span><span class="is-win">7</span><span>3</span><span>5</span>
+          </div>
+        </div>
+        <div class="gp-chips">
+          <span class="gp-chip is-live">Arrays &amp; Strings</span>
+          <span class="gp-chip is-live">Sliding Window</span>
+          <span class="gp-chip is-live">Prefix Sums</span>
+          <span class="gp-chip is-live">Modular Arithmetic</span>
+        </div>`,
+      meta: "ALGORITHMIC THINKING · LEETCODE"
+    },
+    {
+      id: "math",
+      code: "04",
+      label: "MATH",
+      badge: "IIT MADRAS & B.TECH",
+      title: "Mathematical Foundations",
+      edge: "#38bdf8",
+      tint: "rgba(10, 22, 42, 0.4)",
+      glow: "rgba(56, 189, 248, 0.24)",
+      colorA: 0x38bdf8,
       colorB: 0x67e8f9,
-      body: data.projects[0].shortDesc,
-      html: `<div class="gp-chips">${data.projects[0].targetStack.map((s) => `<span class="gp-chip is-live">${s}</span>`).join("")}</div>`,
-      projectId: data.projects[0].id,
-      meta: "PROPOSED PROJECT BRIEF"
+      body: "Strengthening analytical reasoning beneath code, data, and computation.",
+      html: `
+        <div class="gp-visual gp-math" aria-hidden="true">
+          <span class="m-sym">Ax = b</span>
+          <span class="m-sym">∑ xᵢ</span>
+          <span class="m-sym">∀n ∈ ℕ</span>
+          <span class="m-sym">P(A|B)</span>
+        </div>
+        <div class="gp-chips">
+          <span class="gp-chip is-live">Linear Algebra</span>
+          <span class="gp-chip is-live">Discrete Math</span>
+          <span class="gp-chip is-live">Statistics</span>
+          <span class="gp-chip is-live">Computational Thinking</span>
+        </div>`,
+      meta: "ANALYTICAL DEPTH · YEAR 01"
     },
     {
-      id: "proj-2",
-      code: "06",
-      label: "TYPING APP",
-      badge: "YEAR 01 · LIVE APP",
-      title: data.projects[1].title,
+      id: "building",
+      code: "05",
+      label: "BUILDING",
+      badge: "SHIPPED & ACTIVE",
+      title: "Building & Implementation",
       edge: "#34d399",
-      tint: "rgba(10, 32, 26, 0.4)",
+      tint: "rgba(10, 32, 26, 0.42)",
       glow: "rgba(52, 211, 153, 0.28)",
       colorA: 0x34d399,
       colorB: 0x67e8f9,
-      body: data.projects[1].shortDesc,
-      html: `<div class="gp-chips">${data.projects[1].targetStack.map((s) => `<span class="gp-chip is-live">${s}</span>`).join("")}</div>`,
-      projectId: data.projects[1].id,
-      liveUrl: data.projects[1].liveUrl,
-      meta: "LIVE INTERACTIVE FRONTEND PROJECT"
-    },
-    {
-      id: "proj-3",
-      code: "07",
-      label: "FULL-STACK",
-      badge: "YEAR 02–04 · ROADMAP",
-      title: "Systems & AI Builds",
-      edge: "#facc15",
-      tint: "rgba(34, 28, 12, 0.38)",
-      glow: "rgba(250, 204, 21, 0.22)",
-      colorA: 0xfacc15,
-      colorB: 0xf472b6,
-      body: "Planned full-stack, AI, and scalable system engineering projects growing in complexity across Years 2, 3, and 4.",
+      body: "Applying fundamentals to real frontend builds versioned with Git & GitHub.",
       html: `
-        <div class="gp-grid">
-          ${data.projects
-            .slice(2)
-            .map(
-              (p) => `
-                <div class="gp-mini-card">
-                  <strong>${p.title}</strong>
-                  <span>${p.yearLabel} · ${p.statusLabel}</span>
-                </div>`
-            )
-            .join("")}
+        <div class="gp-visual gp-flow" aria-hidden="true">
+          <span>CODE</span><i>→</i><span>GIT</span><i>→</i><span class="is-hi">DEPLOY</span>
+        </div>
+        <div class="gp-chips">
+          <span class="gp-chip is-live">Typing Speed App</span>
+          <span class="gp-chip is-live">Portfolio</span>
+          <span class="gp-chip is-live">Git &amp; GitHub</span>
         </div>`,
-      projectId: data.projects[2].id,
-      meta: "STUDENT MGMT · E-COMMERCE · AI · CAPSTONE"
+      projectId: "typing-speed-app",
+      liveUrl: "projects/typing-app/",
+      meta: "PRACTICAL IMPLEMENTATION"
     },
     {
-      id: "contact",
-      code: "08",
-      label: "CONNECT",
-      badge: "LIVE PROFILES",
-      title: "Follow the Journey",
-      edge: "#67e8f9",
-      tint: "rgba(12, 24, 34, 0.42)",
-      glow: "rgba(103, 232, 249, 0.28)",
-      colorA: 0x67e8f9,
-      colorB: 0x34d399,
-      body: "Every commit, practice repository, and solved DSA problem updates my real coding profiles as I evolve.",
+      id: "next",
+      code: "06",
+      label: "NEXT",
+      badge: "FUTURE LEARNING GOALS",
+      title: "Engineering Next",
+      edge: "#facc15",
+      tint: "rgba(32, 26, 12, 0.42)",
+      glow: "rgba(250, 204, 21, 0.24)",
+      colorA: 0xfacc15,
+      colorB: 0x67e8f9,
+      body: "Planned progression into backend systems, databases, and full-stack architecture.",
       html: `
-        <div class="gp-grid">
-          <a class="gp-mini-card" href="${data.profile.profiles.github.url}" target="_blank" rel="noopener noreferrer">
+        <div class="gp-visual gp-flow" aria-hidden="true">
+          <span>CLIENT</span><i>→</i><span class="is-hi">API</span><i>→</i><span>DB</span>
+        </div>
+        <div class="gp-grid" style="margin-top:8px">
+          <a class="gp-mini-card" href="${data.profile.profiles.github.url}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)">
             <strong>GitHub ↗</strong>
             <span>${data.profile.profiles.github.handle}</span>
           </a>
-          <a class="gp-mini-card" href="${data.profile.profiles.leetcode.url}" target="_blank" rel="noopener noreferrer">
-            <strong>LeetCode ↗</strong>
-            <span>${data.profile.profiles.leetcode.handle}</span>
+          <a class="gp-mini-card" href="${data.profile.profiles.linkedin.url}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)">
+            <strong>LinkedIn ↗</strong>
+            <span>Connect on LinkedIn</span>
           </a>
         </div>`,
-      meta: "GITHUB & LEETCODE ACTIVE"
+      meta: "BACKEND · DATABASES · FULL-STACK (PLANNED)"
     }
   ];
 
@@ -830,6 +809,7 @@
     wrench: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
     target: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/></svg>`,
     github: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`,
+    linkedin: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
     leetcode: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><line x1="12" y1="12" x2="21" y2="12"/><path d="M16 7l3 5-3 5"/></svg>`
   };
 
@@ -1158,6 +1138,29 @@
           <a href="${data.profile.profiles.github.url}" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--primary pd-btn--sm">Open GitHub ↗</a>
           <a href="https://github.com/Dasaripradeep000/Pradeep_Dasari_portfolio" target="_blank" rel="noopener noreferrer" class="pd-btn pd-btn--ghost pd-btn--sm">Portfolio Repo ↗</a>
           <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm copy-btn" data-copy="${data.profile.profiles.github.url}" data-label="GitHub">Copy Link</button>
+        </div>
+      </article>
+
+      <article class="pd-profile-panel">
+        <div class="pd-profile-top">
+          <div>
+            <h3 class="pd-profile-name">LinkedIn</h3>
+            <span class="pd-profile-handle">${data.profile.profiles.linkedin.handle}</span>
+          </div>
+          <span class="pd-profile-icon" aria-hidden="true">${pdIcons.linkedin}</span>
+        </div>
+        <div class="pd-profile-visual" aria-hidden="true">
+          <p class="pd-contrib-note">Professional network</p>
+          <div class="pd-chips">
+            <span class="pd-chip is-active">Connect</span>
+            <span class="pd-chip is-active">Learning Journey</span>
+            <span class="pd-chip">Updates</span>
+          </div>
+        </div>
+        <p class="pd-profile-desc">${data.profile.profiles.linkedin.description}</p>
+        <div class="pd-profile-actions">
+          <a href="${data.profile.profiles.linkedin.url}" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile (opens in new tab)" class="pd-btn pd-btn--primary pd-btn--sm">Open LinkedIn ↗</a>
+          <button type="button" class="pd-btn pd-btn--ghost pd-btn--sm copy-btn" data-copy="${data.profile.profiles.linkedin.url}" data-label="LinkedIn">Copy Link</button>
         </div>
       </article>
 

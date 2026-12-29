@@ -1278,13 +1278,16 @@ footer {
   }
 
   .glass-panel-3d {
-    width: 90vw;
-    min-height: 46vh;
-    max-height: 68svh;
+    width: 92vw;
+    min-height: 0;
+    max-height: 70svh;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 22px 20px;
-    gap: 14px;
+    padding: 20px 18px;
+    gap: 12px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.07) 100%),
+      rgba(9, 11, 18, 0.88);
   }
 
   .glass-panel-3d::-webkit-scrollbar {
@@ -1292,26 +1295,90 @@ footer {
   }
 
   .gp-title {
-    font-size: clamp(1.45rem, 6vw, 2.05rem);
+    font-size: clamp(1.32rem, 5.6vw, 1.85rem);
+    margin-bottom: 6px;
+  }
+
+  .gp-body {
+    font-size: 0.86rem;
+    line-height: 1.48;
+  }
+
+  .gp-mini-card {
+    padding: 9px 11px;
   }
 
   .gp-grid {
     grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .gp-foot {
+    padding-top: 10px;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mobile-nav a {
+    padding: 13px 14px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .top-hud {
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(3, 3, 5, 0.96) 0%, rgba(3, 3, 5, 0.84) 72%, rgba(3, 3, 5, 0) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .hero-stage {
+    padding: 0 18px 34px;
+  }
+
+  .hero-foreground {
+    padding: 44px 8px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(3, 3, 5, 0.82) 38%, rgba(3, 3, 5, 0.95) 100%);
+    margin: 0 -18px -34px;
+    padding-bottom: 34px;
+    padding-left: 18px;
+    padding-right: 18px;
+    width: calc(100% + 36px);
+  }
+
+  .hero-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .hero-actions .pill-btn {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 0.62rem;
   }
 
   .stage-hud-left {
-    left: 16px;
-    bottom: 14px;
+    left: 14px;
+    bottom: 12px;
   }
 
   .stage-hud-left .skip-pill {
-    font-size: 0.56rem;
-    padding: 5px 10px;
+    font-size: 0.58rem;
+    padding: 8px 12px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .stage-progress-box {
-    padding: 6px 10px;
+    padding: 8px 12px;
     gap: 8px;
+    min-height: 36px;
   }
 
   .stage-bar {
@@ -1625,12 +1692,17 @@ footer {
   transform: translateY(-2px);
 }
 
+.pd-project-featured > * {
+  min-width: 0;
+}
+
 .pd-featured-body {
   padding: 38px 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  min-width: 0;
 }
 
 .pd-featured-meta {
@@ -1783,6 +1855,11 @@ footer {
   background: rgba(255, 255, 255, 0.04);
   padding: 2px 10px;
   border-radius: 99px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .pd-mock-stage {
@@ -2383,6 +2460,16 @@ footer {
 
   .pd-connect {
     padding: 88px 0 80px;
+  }
+
+  .pd-filter {
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+
+  .pd-footer-top {
+    display: inline-block;
+    padding: 10px 0;
   }
 }
 

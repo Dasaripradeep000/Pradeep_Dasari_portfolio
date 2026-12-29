@@ -705,10 +705,10 @@
 
     // Continuous physical 3D rotation, Z-depth, dynamic reflection sweep & depth blur per panel
     const isMobile = window.innerWidth < 760;
-    const spreadX = isMobile ? 110 : 340;
+    const spreadX = isMobile ? 44 : 340;
     const zBack = isMobile ? 360 : 520;
     const zFront = isMobile ? 290 : 440;
-    const maxRotY = isMobile ? 22 : 40;
+    const maxRotY = isMobile ? 16 : 40;
 
     panels.forEach((panel, i) => {
       // offset: 0 = dead-center focused, negative = already rotated past camera, positive = emerging from deep behind
@@ -718,7 +718,7 @@
       const isFocused = abs < 0.45;
       panel.classList.toggle("is-focused", isFocused);
 
-      if (abs > 2.3) {
+      if (abs > (isMobile ? 0.92 : 2.3)) {
         panel.style.opacity = "0";
         panel.style.visibility = "hidden";
         return;
@@ -751,7 +751,9 @@
         rotX = offset * (isMobile ? 6 : 9);
         rotZ = offset * (isMobile ? 1.5 : 2.6) * side;
         scale = Math.max(0.58, 1 - offset * 0.2);
-        opacity = Math.max(0, 1 - Math.pow(offset / 2.15, 1.55));
+        opacity = isMobile
+          ? Math.max(0, 1 - Math.pow(offset / 0.88, 1.4))
+          : Math.max(0, 1 - Math.pow(offset / 2.15, 1.55));
       } else {
         // Rotating smoothly past the viewer and exiting out of frame
         const past = Math.abs(offset);
@@ -762,7 +764,9 @@
         rotX = -past * (isMobile ? 5 : 8);
         rotZ = -past * (isMobile ? 1.4 : 2.4) * side;
         scale = 1 + past * 0.12;
-        opacity = Math.max(0, 1 - Math.pow(past / 1.15, 1.4));
+        opacity = isMobile
+          ? Math.max(0, 1 - Math.pow(past / 0.72, 1.3))
+          : Math.max(0, 1 - Math.pow(past / 1.15, 1.4));
       }
 
       panel.style.opacity = opacity.toFixed(3);

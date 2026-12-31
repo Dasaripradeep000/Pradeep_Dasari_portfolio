@@ -73,8 +73,8 @@ window.PORTFOLIO_DATA = {
     profiles: {
       github: {
         name: "GitHub",
-        handle: "@PradeepDasari579",
-        url: "https://github.com/PradeepDasari579",
+        handle: "@Dasaripradeep000",
+        url: "https://github.com/Dasaripradeep000",
         description:
           "Tracking my code, practice repositories, frontend experiments, and evolving projects over all four years.",
         tags: ["Code", "Projects", "Git & GitHub"]
